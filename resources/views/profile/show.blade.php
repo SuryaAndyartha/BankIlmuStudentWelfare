@@ -41,6 +41,26 @@
         </div>
     </div>
 
+    <form method="POST" action="{{ route('profile.privacy') }}" class="panel mb-4" data-soft-form data-sound="bookmark">
+        @csrf @method('PUT')
+        <div class="panel-head"><h2>Privasi</h2></div>
+        <div class="panel-body">
+            <div class="form-check mb-2">
+                <input type="hidden" name="anonymous_by_default" value="0">
+                <input class="form-check-input" type="checkbox" name="anonymous_by_default" value="1" id="anonDefault" @checked($user->anonymous_by_default)>
+                <label class="form-check-label" for="anonDefault">Unggahan, permintaan, dan ulasan baru otomatis anonim</label>
+                <div class="form-text mt-0">Tetap bisa diubah per unggahan. Moderator mata kuliah dan admin selalu melihat nama asli.</div>
+            </div>
+            <div class="form-check mb-3">
+                <input type="hidden" name="hide_from_leaderboard" value="0">
+                <input class="form-check-input" type="checkbox" name="hide_from_leaderboard" value="1" id="hideBoard" @checked($user->hide_from_leaderboard)>
+                <label class="form-check-label" for="hideBoard">Jangan tampilkan saya di papan kontributor</label>
+                <div class="form-text mt-0">Sertifikat kontributor tetap bisa diterbitkan admin.</div>
+            </div>
+            <button class="btn btn-primary btn-sm">Simpan pengaturan</button>
+        </div>
+    </form>
+
     <form method="POST" action="{{ route('user-password.update') }}" class="panel" novalidate>
         @csrf @method('PUT')
         <div class="panel-head"><h2>Ganti password</h2></div>

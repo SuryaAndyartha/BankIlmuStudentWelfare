@@ -73,6 +73,7 @@
                         <textarea id="description" name="description" rows="3" class="form-control @error('description') is-invalid @enderror"
                                   placeholder="Pertemuan berapa, bab apa saja, dan hal yang perlu diketahui pemakai.">{{ old('description', $material->description) }}</textarea>
                         @error('description')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        <x-anonymous-toggle class="mt-3" label="Unggah sebagai anonim" :checked="$editing ? $material->is_anonymous : auth()->user()->anonymous_by_default" />
                     </div>
 
                     <fieldset class="col-12" data-source-switch>

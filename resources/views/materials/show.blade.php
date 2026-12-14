@@ -114,6 +114,7 @@
                         </fieldset>
                         <label for="comment" class="visually-hidden">Komentar</label>
                         <textarea id="comment" name="comment" rows="2" class="form-control mb-2 @error('comment') is-invalid @enderror" placeholder="Komentar (opsional): bagian mana yang paling membantu?">{{ old('comment', $myReview?->comment) }}</textarea>
+                        <x-anonymous-toggle id="reviewAnon" class="small mb-2" label="Ulas sebagai anonim" :checked="$myReview?->is_anonymous ?? auth()->user()->anonymous_by_default" />
                         <div><button class="btn btn-primary btn-sm">{{ $myReview ? 'Simpan perubahan' : 'Kirim ulasan' }}</button></div>
                     </form>
                 @endcan
@@ -122,9 +123,9 @@
                     @forelse ($reviews as $review)
                         <article class="review">
                             <div class="d-flex align-items-center gap-2 mb-1">
-                                <span class="avatar">{{ $review->user->initials() }}</span>
+                                <span class="avatar">@if (\App\Support\Identity::visibleTo(auth()->user(), $review->user, $review->is_anonymous, $material->course)){{ $review->user->initials() }}@else<i class="bi bi-incognito" aria-hidden="true"></i>@endif</span>
                                 <div class="small">
-                                    <strong>{{ $review->user->name }}</strong>
+                                    <x-author :user="$review->user" :anonymous="$review->is_anonymous" :course="$material->course" class="fw-bold" />
                                     <span class="text-secondary">| {{ $review->created_at->diffForHumans() }}</span>
                                 </div>
                                 <x-stars :value="$review->rating" class="ms-auto small" />
@@ -161,7 +162,7 @@
                 </form>
 
                 <dl class="meta-list mt-3">
-                    <dt>Diunggah</dt><dd>{{ $material->uploader->name }}@if ($material->uploader->cohortLabel()) <span class="text-secondary fw-normal">({{ $material->uploader->cohortLabel() }})</span>@endif</dd>
+                    <dt>Diunggah</dt><dd><x-author :user="$material->uploader" :anonymous="$material->is_anonymous" :course="$material->course" cohort /></dd>
                     @if ($material->lecturer)<dt>Dosen</dt><dd>{{ $material->lecturer }}</dd>@endif
                     <dt>Unduhan</dt><dd class="tabular">{{ number_format($material->download_count, 0, ',', '.') }} kali</dd>
                     <dt>Disimpan</dt><dd class="tabular">{{ $material->bookmarked_by_count }} orang</dd>

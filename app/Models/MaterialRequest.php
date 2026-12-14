@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
+    'is_anonymous',
     'user_id', 'course_id', 'material_type_id', 'title', 'description', 'status',
     'fulfilled_material_id', 'fulfilled_by', 'fulfilled_at',
 ])]
@@ -22,7 +23,7 @@ class MaterialRequest extends Model
 
     protected function casts(): array
     {
-        return ['fulfilled_at' => 'datetime'];
+        return ['fulfilled_at' => 'datetime', 'is_anonymous' => 'boolean'];
     }
 
     public function user(): BelongsTo

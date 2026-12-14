@@ -22,6 +22,7 @@ Route::get('/', HomeController::class)->name('home');
 Route::middleware(['auth', 'active', 'verified.optional'])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::get('/profil', [ProfileController::class, 'show'])->name('profile');
+    Route::put('/profil/privasi', [ProfileController::class, 'updatePrivacy'])->name('profile.privacy');
 
     // Katalog & materi
     Route::get('/materi', [MaterialController::class, 'index'])->name('materials.index');

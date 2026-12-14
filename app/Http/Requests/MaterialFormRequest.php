@@ -42,6 +42,7 @@ class MaterialFormRequest extends FormRequest
                 }
             }],
             'lecturer' => ['nullable', 'string', 'max:120'],
+            'is_anonymous' => ['nullable', 'boolean'],
             'source' => ['required', Rule::in(['file', 'link'])],
             'file' => [
                 // Saat mengubah materi, berkas lama boleh dipertahankan, kecuali sebelumnya berupa link.

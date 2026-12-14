@@ -16,7 +16,7 @@
         <div class="entry-course">
             <span class="code">{{ $material->course->code }}</span> {{ $material->course->name }}, semester {{ $material->course->semester }}
             @if ($material->relationLoaded('uploader') && $material->uploader)
-                <span class="d-none d-sm-inline">| oleh {{ $material->uploader->name }}</span>
+                <span class="d-none d-sm-inline">| oleh <x-author :user="$material->uploader" :anonymous="$material->is_anonymous" :course="$material->course" /></span>
             @endif
         </div>
         @if ($material->description)

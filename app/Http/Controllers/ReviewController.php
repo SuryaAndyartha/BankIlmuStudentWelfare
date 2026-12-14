@@ -16,9 +16,12 @@ class ReviewController extends Controller
         $data = $request->validate([
             'rating' => ['required', 'integer', 'between:1,5'],
             'comment' => ['nullable', 'string', 'max:1000'],
+            'is_anonymous' => ['nullable', 'boolean'],
         ], [
             'rating.required' => 'Pilih jumlah bintang dulu.',
         ]);
+
+        $data['is_anonymous'] = $request->boolean('is_anonymous');
 
         Review::updateOrCreate(
             ['material_id' => $material->id, 'user_id' => $request->user()->id],

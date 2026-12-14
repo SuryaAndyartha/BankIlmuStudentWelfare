@@ -15,6 +15,7 @@ use App\Support\Notifier;
 use App\Support\Programs;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -150,6 +151,7 @@ class MaterialController extends Controller
                 'uploader_id' => $user->id,
                 'title' => $data['title'],
                 'description' => $data['description'] ?? null,
+                'is_anonymous' => (bool) ($data['is_anonymous'] ?? false),
                 'academic_year' => $data['academic_year'],
                 'lecturer' => $data['lecturer'] ?? null,
                 'status' => $autoApprove ? Material::STATUS_APPROVED : Material::STATUS_PENDING,
@@ -208,6 +210,7 @@ class MaterialController extends Controller
                 'material_type_id' => $data['material_type_id'],
                 'title' => $data['title'],
                 'description' => $data['description'] ?? null,
+                'is_anonymous' => (bool) ($data['is_anonymous'] ?? false),
                 'academic_year' => $data['academic_year'],
                 'lecturer' => $data['lecturer'] ?? null,
             ] + ($resubmit ? ['status' => Material::STATUS_PENDING, 'reject_reason' => null] : []));
@@ -323,7 +326,7 @@ class MaterialController extends Controller
     /**
      * Moderator mata kuliah; bila belum ada, kirim ke admin.
      *
-     * @return \Illuminate\Support\Collection<int, User>
+     * @return Collection<int, User>
      */
     private function moderatorsFor(Material $material)
     {

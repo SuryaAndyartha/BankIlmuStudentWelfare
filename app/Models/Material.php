@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable([
+    'is_anonymous',
     'course_id', 'material_type_id', 'uploader_id', 'title', 'description',
     'academic_year', 'lecturer', 'status', 'reviewed_by', 'reviewed_at',
     'reject_reason', 'download_count',
@@ -39,6 +40,7 @@ class Material extends Model
     protected function casts(): array
     {
         return [
+            'is_anonymous' => 'boolean',
             'reviewed_at' => 'datetime',
             'download_count' => 'integer',
         ];

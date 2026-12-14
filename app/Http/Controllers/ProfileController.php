@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -19,5 +20,16 @@ class ProfileController extends Controller
             'user' => $user,
             'semester' => $user->currentSemester(),
         ]);
+    }
+
+    /** Preferensi privasi: anonim secara bawaan dan tampil/tidak di papan kontributor. */
+    public function updatePrivacy(Request $request): RedirectResponse
+    {
+        $request->user()->update([
+            'anonymous_by_default' => $request->boolean('anonymous_by_default'),
+            'hide_from_leaderboard' => $request->boolean('hide_from_leaderboard'),
+        ]);
+
+        return back()->with('status', 'Pengaturan privasi disimpan.');
     }
 }

@@ -47,7 +47,7 @@
                             <div class="small text-secondary mb-1">
                                 <strong class="text-body">{{ $req->course->code }}</strong> {{ $req->course->name }}
                                 @if ($req->type) | {{ $req->type->name }}@endif
-                                | {{ $req->user->name }}, {{ $req->created_at->diffForHumans() }}
+                                | <x-author :user="$req->user" :anonymous="$req->is_anonymous" :course="$req->course" />, {{ $req->created_at->diffForHumans() }}
                             </div>
                             @if ($req->description)<p class="small mb-0 text-truncate">{{ $req->description }}</p>@endif
                             @if ($req->status === 'fulfilled' && $req->fulfilledMaterial)
@@ -102,6 +102,7 @@
                         <label for="rDesc" class="form-label">Keterangan <span class="text-secondary fw-normal">(opsional)</span></label>
                         <textarea id="rDesc" name="description" rows="3" class="form-control form-control-sm" placeholder="Bab, pertemuan, atau dosen tertentu">{{ old('description') }}</textarea>
                     </div>
+                    <x-anonymous-toggle id="requestAnon" class="small mb-3" label="Ajukan sebagai anonim" :checked="auth()->user()->anonymous_by_default" />
                     <button class="btn btn-primary btn-sm w-100">Terbitkan permintaan</button>
                 </div>
             </form>

@@ -13,7 +13,7 @@
     <div class="page-head pt-3">
         <span @class(['status-line mb-2', 'text-warning' => $req->status === 'open', 'text-success' => $req->status === 'fulfilled', 'text-secondary' => $req->status === 'closed'])>{{ $req->status_label }}</span>
         <h1>{{ $req->title }}</h1>
-        <p><strong class="text-body">{{ $req->course->code }}</strong> {{ $req->course->name }}@if ($req->type), {{ $req->type->name }}@endif. Diajukan {{ $req->user->name }}, {{ $req->created_at->translatedFormat('j F Y') }}.</p>
+        <p><strong class="text-body">{{ $req->course->code }}</strong> {{ $req->course->name }}@if ($req->type), {{ $req->type->name }}@endif. Diajukan <x-author :user="$req->user" :anonymous="$req->is_anonymous" :course="$req->course" />, {{ $req->created_at->translatedFormat('j F Y') }}.</p>
     </div>
 
     <div class="row g-4">

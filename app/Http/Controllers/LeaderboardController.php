@@ -20,6 +20,7 @@ class LeaderboardController extends Controller
             ->when($period === 'tahun', fn ($q) => $q->where('reviewed_at', '>=', $since));
 
         $contributors = User::query()
+            ->where('hide_from_leaderboard', false)
             ->whereHas('materials', $filter)
             ->withCount(['materials as approved_count' => $filter])
             ->withSum(['materials as downloads_sum' => $filter], 'download_count')

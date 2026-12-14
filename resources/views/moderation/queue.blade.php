@@ -63,7 +63,7 @@
                             <td><strong>{{ $m->course->code }}</strong><div class="text-secondary">{{ $m->course->name }}</div></td>
                             <td>
                                 @if ($tab === 'pending')
-                                    {{ $m->uploader->name }}
+                                    <x-author :user="$m->uploader" :anonymous="$m->is_anonymous" :course="$m->course" />
                                     <div class="text-secondary"><span class="tabular">{{ $m->uploader->nrp ?? 'admin' }}</span> | {{ $m->created_at->diffForHumans() }}</div>
                                 @else
                                     {{ $m->reviewer?->name ?? '–' }}

@@ -6,6 +6,7 @@ use App\Models\Course;
 use App\Models\Material;
 use App\Models\MaterialRequest;
 use App\Models\MaterialType;
+use App\Models\RequestVote;
 use App\Support\ActivityLogger;
 use App\Support\Notifier;
 use Illuminate\Http\RedirectResponse;
@@ -43,7 +44,7 @@ class MaterialRequestController extends Controller
             'courses' => Course::ordered()->get(),
             'types' => MaterialType::orderBy('name')->get(),
             'voted' => $request->user()->id
-                ? \App\Models\RequestVote::where('user_id', $request->user()->id)->pluck('material_request_id')->all()
+                ? RequestVote::where('user_id', $request->user()->id)->pluck('material_request_id')->all()
                 : [],
         ]);
     }
@@ -55,8 +56,10 @@ class MaterialRequestController extends Controller
             'material_type_id' => ['nullable', 'integer', Rule::exists('material_types', 'id')],
             'title' => ['required', 'string', 'min:8', 'max:160'],
             'description' => ['nullable', 'string', 'max:1000'],
+            'is_anonymous' => ['nullable', 'boolean'],
         ]);
 
+        $data['is_anonymous'] = $request->boolean('is_anonymous');
         $materialRequest = $request->user()->materialRequests()->create($data);
         ActivityLogger::log('request.created', "Mengajukan permintaan \"{$materialRequest->title}\"", $materialRequest);
 
