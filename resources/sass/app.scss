@@ -241,10 +241,10 @@ $book-widths: (1, .92, 1.08, 1, .95, 1.05, .88, 1);
     background-color: var(--cloth);
     background-image:
         // Lengkung punggung buku: tepi lebih gelap, tengah sedikit terang.
-        linear-gradient(90deg, rgba(#000, .3), rgba(#fff, .05) 16%, rgba(#fff, .1) 48%, rgba(#000, .06) 84%, rgba(#000, .32)),
+        linear-gradient(90deg, rgba(#000, .12), rgba(#fff, .06) 18%, rgba(#fff, .1) 50%, rgba(#fff, .03) 82%, rgba(#000, .12)),
         // Tekstur kain.
         repeating-linear-gradient(0deg, rgba(#fff, .03) 0 1px, transparent 1px 3px);
-    box-shadow: inset 0 1px 0 rgba(#fff, .12), 2px 0 4px -2px rgba(#000, .35);
+    box-shadow: inset 0 1px 0 rgba(#fff, .12), 1px 0 3px -2px rgba($wood-dark, .25);
     transform: translateY(var(--lift)) rotate(var(--tilt));
     transform-origin: bottom right;
     // Tinggi ikut beranimasi saat katalog berganti prodi/semester tanpa muat ulang.
@@ -1189,9 +1189,8 @@ $tv-case: #6f5a44;
     padding: 8px;
     border-radius: 10px 10px 7px 7px;
     background:
-        repeating-linear-gradient(90deg, rgba(#000, .05) 0 1px, transparent 1px 6px),
-        linear-gradient(to bottom, lighten($tv-case, 8%), darken($tv-case, 6%));
-    box-shadow: inset 0 1px 0 rgba(#fff, .18), inset 0 -2px 0 rgba(#000, .2), 0 6px 10px -6px rgba(#000, .5);
+        linear-gradient(to bottom, lighten($tv-case, 8%), darken($tv-case, 4%));
+    box-shadow: inset 0 1px 0 rgba(#fff, .18), inset 0 -2px 0 rgba(#000, .12), 0 6px 10px -7px rgba($wood-dark, .45);
 
     // Kaki TV.
     &::before, &::after {
@@ -1216,7 +1215,7 @@ $tv-case: #6f5a44;
     background:
         repeating-linear-gradient(to bottom, rgba(#000, .18) 0 1px, transparent 1px 3px),
         radial-gradient(ellipse at 45% 40%, #50686a, #2b3a3c 70%);
-    box-shadow: inset 0 0 0 3px #2a241e, inset 0 0 14px rgba(#000, .55);
+    box-shadow: inset 0 0 0 3px darken($tv-case, 14%), inset 0 0 10px rgba(#000, .35);
     overflow: hidden;
 
     .bi { font-size: 1.6rem; color: rgba($cream, .9); transition: color .25s ease, transform .25s ease; }
@@ -1344,3 +1343,19 @@ $tv-case: #6f5a44;
 
 @keyframes toast-in { from { opacity: 0; transform: translateY(12px); } }
 @keyframes toast-out { to { opacity: 0; transform: translateY(8px); } }
+
+// Penulis anonim.
+.anon-name { color: $muted; font-style: italic; .bi { font-style: normal; margin-right: .15rem; } }
+.anon-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .2rem;
+    margin-left: .25rem;
+    padding: 0 .35rem;
+    font-size: .6875rem;
+    font-weight: 600;
+    color: $muted;
+    border: 1px dashed rgba($muted, .5);
+    border-radius: 999px;
+    vertical-align: middle;
+}
