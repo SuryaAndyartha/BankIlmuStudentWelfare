@@ -21,6 +21,7 @@ export function initCharts() {
     Chart.defaults.color = muted;
     Chart.defaults.plugins.tooltip.backgroundColor = css('--bi-navy-deep');
     Chart.defaults.plugins.tooltip.padding = 10;
+    Chart.defaults.plugins.tooltip.titleFont = { family: css('--bi-font-serif') || undefined, weight: '600' };
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -37,7 +38,7 @@ export function initCharts() {
             const palette = [css('--bs-warning'), css('--bs-success'), css('--bs-danger'), css('--bs-secondary')];
             new Chart(canvas, {
                 type: 'doughnut',
-                data: { labels, datasets: [{ data, backgroundColor: palette, borderWidth: 2, borderColor: '#fff' }] },
+                data: { labels, datasets: [{ data, backgroundColor: palette, borderWidth: 2, borderColor: css('--bi-surface') || '#fff' }] },
                 options: { ...base, cutout: '62%' },
             });
             return;

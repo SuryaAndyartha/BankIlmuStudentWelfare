@@ -38,7 +38,7 @@
             @endforeach
             <label for="q" class="visually-hidden">Cari materi</label>
             <i class="bi bi-search" aria-hidden="true"></i>
-            <input id="q" type="search" name="q" value="{{ $filters['q'] ?? '' }}" class="form-control" placeholder="Cari: struktur data, IF234303, soal UTS, nama dosen">
+            <input id="q" type="search" name="q" value="{{ $filters['q'] ?? '' }}" class="form-control" placeholder="Cari mata kuliah, kode, topik, atau dosen">
         </form>
         @include('partials.shelf', [
             'shelf' => $shelf,

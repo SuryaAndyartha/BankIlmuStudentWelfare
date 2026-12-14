@@ -12,7 +12,7 @@
         <a href="{{ route('home') }}" class="d-flex align-items-center gap-3 text-white text-decoration-none">
             <span class="brand-mark brand-mark-lg" aria-hidden="true">BI</span>
             <span>
-                <strong class="d-block fs-5">Bank Ilmu</strong>
+                <strong class="d-block fs-4 serif fw-semibold">Bank Ilmu</strong>
                 <small class="text-white-50">{{ config('bankilmu.organization') }}</small>
             </span>
         </a>
@@ -20,11 +20,7 @@
             <h1>Materi kuliah dari kakak tingkat, ditata per semester.</h1>
             <p class="mb-0">Catatan, soal ujian, modul praktikum, dan rangkuman yang diunggah mahasiswa {{ \App\Support\Programs::sentence() }}, lalu ditinjau pengurus {{ config('bankilmu.organization') }} sebelum tayang.</p>
         </div>
-        <div class="shelf" aria-hidden="true">
-            @foreach ([.6, .9, .4, 1, .7, .5, .8, .3] as $i => $fill)
-                <span class="spine" style="--fill: {{ $fill }}"><span class="spine-num">{{ $i + 1 }}</span><span></span></span>
-            @endforeach
-        </div>
+        @include('partials.shelf', ['shelf' => [1 => 6, 9, 5, 10, 7, 4, 8, 3], 'link' => null, 'size' => 'sm'])
     </aside>
     <main class="auth-main">
         <div class="auth-card">

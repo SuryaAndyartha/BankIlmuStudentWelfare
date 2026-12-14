@@ -1,5 +1,6 @@
 // Font di-bundle lokal (tanpa CDN).
 @import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/fraunces/soft.css';
 
 @import 'tokens';
 @import 'bootstrap/scss/bootstrap';
@@ -18,10 +19,15 @@
     --bi-line: #{$line};
     --bi-muted: #{$muted};
     --bi-paper: #{$paper};
+    --bi-surface: #{$surface};
+    --bi-font-serif: #{inspect($font-family-serif)};
+    --bi-ink: #{$ink};
 }
 
 body {
     font-feature-settings: 'ss01' on;
+    // Butiran kertas yang sangat halus (SVG noise, tanpa berkas gambar).
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .18 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -32,6 +38,12 @@ main { flex: 1 0 auto; }
 :focus-visible {
     outline: 2px solid $gold;
     outline-offset: 2px;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .serif {
+    font-family: $font-family-serif;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -.005em;
 }
 
 .tabular { font-variant-numeric: tabular-nums; }
@@ -64,16 +76,21 @@ main { flex: 1 0 auto; }
         display: flex;
         align-items: center;
         gap: .6rem;
-        font-weight: 800;
-        letter-spacing: -.01em;
-        color: #fff;
+        font-family: $font-family-serif;
+        font-variation-settings: 'SOFT' 100;
+        font-weight: 600;
+        font-size: 1.25rem;
+        letter-spacing: 0;
+        color: $cream;
     }
 
     .brand-sub {
         display: block;
+        font-family: $font-family-sans-serif;
+        margin-top: .15rem;
         font-size: .6875rem;
         font-weight: 500;
-        color: rgba(#fff, .6);
+        color: rgba($cream, .6);
         letter-spacing: 0;
         line-height: 1;
     }
@@ -116,10 +133,12 @@ main { flex: 1 0 auto; }
     place-items: center;
     background: $gold;
     color: $navy-deep;
-    font-weight: 800;
-    font-size: .875rem;
+    font-family: $font-family-serif;
+    font-variation-settings: 'SOFT' 100;
+    font-weight: 700;
+    font-size: .9375rem;
     border-radius: 6px;
-    letter-spacing: -.04em;
+    letter-spacing: 0;
 
     &.brand-mark-lg { width: 52px; height: 52px; font-size: 1.25rem; border-radius: 8px; }
 }
@@ -143,12 +162,12 @@ main { flex: 1 0 auto; }
 .page-head {
     padding: 1.75rem 0 1.25rem;
 
-    h1 { font-size: 1.75rem; margin-bottom: .25rem; letter-spacing: -.02em; }
+    h1 { font-size: 1.875rem; margin-bottom: .25rem; }
     p { color: $muted; margin: 0; max-width: 62ch; }
 }
 
 .panel {
-    background: #fff;
+    background: $surface;
     border: 1px solid $line;
     border-radius: $border-radius-lg;
 
@@ -177,88 +196,231 @@ main { flex: 1 0 auto; }
 }
 
 // ---------------------------------------------------------------------
-// Rak semester: elemen khas katalog (punggung buku per semester)
+// Rak semester: elemen khas Bank Ilmu. Tiap semester satu buku bersampul kain;
+// tinggi buku mengikuti jumlah materi, berdiri di atas papan kayu.
 // ---------------------------------------------------------------------
-.shelf {
-    display: flex;
-    align-items: flex-end;
-    gap: .45rem;
-    padding: 0 .5rem;
-    border-bottom: 7px solid $navy-deep;
-    border-radius: 0 0 3px 3px;
-    overflow-x: auto;
-    scrollbar-width: thin;
-    min-height: 168px;
+$book-widths: (1, .92, 1.08, 1, .95, 1.05, .88, 1);
+
+.bookshelf {
+    --book-w: 74px;
+    --book-min: 128px;
+    --book-range: 96px;
+    position: relative;
 }
 
-.spine {
+.books {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    // Ruang di atas untuk buku yang ditarik saat hover/aktif.
+    padding: 22px .75rem 0;
+    min-height: calc(var(--book-min) + var(--book-range) + 22px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+    // Bayangan dinding rak di belakang buku.
+    background: linear-gradient(to top, rgba($wood-dark, .16), transparent 46px);
+}
+
+.book {
     --fill: .5;
-    flex: 1 0 70px;
-    height: calc(104px + var(--fill) * 60px);
+    --lift: 0px;
+    --tilt: 0deg;
+    position: relative;
+    flex: 0 0 var(--book-w);
+    height: calc(var(--book-min) + var(--fill) * var(--book-range));
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: .55rem .55rem .5rem;
-    border-radius: 4px 4px 0 0;
-    background-color: $navy;
-    // Dua pita emas tipis seperti hiasan punggung buku.
-    background-image:
-        linear-gradient(to bottom, transparent 10px, rgba($gold, .85) 10px, rgba($gold, .85) 12px, transparent 12px),
-        linear-gradient(to top, transparent 26px, rgba($gold, .55) 26px, rgba($gold, .55) 27px, transparent 27px);
-    color: #fff;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 7px 8px;
+    color: $cream;
     text-decoration: none !important;
-    transition: transform .18s ease, background-color .18s ease;
+    border-radius: 3px 3px 1px 1px;
+    background-color: var(--cloth);
+    background-image:
+        // Lengkung punggung buku: tepi lebih gelap, tengah sedikit terang.
+        linear-gradient(90deg, rgba(#000, .3), rgba(#fff, .05) 16%, rgba(#fff, .1) 48%, rgba(#000, .06) 84%, rgba(#000, .32)),
+        // Tekstur kain.
+        repeating-linear-gradient(0deg, rgba(#fff, .03) 0 1px, transparent 1px 3px);
+    box-shadow: inset 0 1px 0 rgba(#fff, .12), 2px 0 4px -2px rgba(#000, .35);
+    transform: translateY(var(--lift)) rotate(var(--tilt));
+    transform-origin: bottom right;
+    transition: transform .22s ease;
+    // Container query di bawah menyembunyikan judul vertikal bila buku terlalu pendek.
+    container-type: size;
 
-    &:nth-child(3n + 2) { background-color: #1b3863; }
-    &:nth-child(3n + 3) { background-color: #102441; }
-
-    .spine-num {
-        font-size: 1.9rem;
-        font-weight: 800;
-        line-height: 1;
-        color: $gold;
-        margin-top: .5rem;
-        letter-spacing: -.04em;
+    @for $i from 1 through 8 {
+        &.book-#{$i} {
+            --cloth: #{nth($cloth-colors, $i)};
+            flex-basis: calc(var(--book-w) * #{nth($book-widths, $i)});
+        }
     }
 
-    .spine-label {
-        font-size: .6875rem;
-        color: rgba(#fff, .7);
-        line-height: 1.25;
+    // Buku terakhir bersandar sedikit.
+    &.book-8 { --tilt: 3deg; margin-right: 14px; }
+
+    &.is-empty { filter: saturate(.6) brightness(.92); }
+}
+
+a.book:hover { --lift: -8px; color: $cream; }
+
+a.book:focus-visible { outline-offset: 3px; }
+
+.book.is-active {
+    --lift: -14px;
+    box-shadow: inset 0 1px 0 rgba(#fff, .15), 0 10px 16px -8px rgba(#000, .5);
+
+    // Pita pembatas buku yang menjuntai di bawah.
+    &::after {
+        content: '';
+        position: absolute;
+        left: 22%;
+        bottom: -18px;
+        width: 9px;
+        height: 22px;
+        background: $gold;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+    }
+}
+
+// Dua pita foil emas di kepala dan kaki punggung buku.
+.book-band {
+    flex: none;
+    width: 100%;
+    height: 7px;
+    border-block: 1.5px solid rgba($gold-foil, .85);
+}
+
+.book-plate {
+    flex: none;
+    min-width: 72%;
+    padding: 3px 4px 2px;
+    text-align: center;
+    font-family: $font-family-serif;
+    font-variation-settings: 'SOFT' 100;
+    font-weight: 600;
+    font-size: 1.125rem;
+    line-height: 1;
+    color: $gold-foil;
+    border: 1px solid rgba($gold-foil, .6);
+    background: rgba(#000, .14);
+    border-radius: 2px;
+}
+
+.book-title {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    writing-mode: vertical-rl;
+    font-family: $font-family-serif;
+    font-variation-settings: 'SOFT' 100;
+    font-size: .8125rem;
+    letter-spacing: .06em;
+    color: rgba($cream, .9);
+}
+
+.book-count {
+    flex: none;
+    text-align: center;
+    font-size: .625rem;
+    line-height: 1.15;
+    color: $cream;
+
+    strong { display: block; font-size: .875rem; font-weight: 700; }
+}
+
+// Judul vertikal hanya tampil bila muat; buku pendek cukup memakai angka romawi.
+@container (max-height: 179px) {
+    .bookshelf:not(.bookshelf-sm) .book-title { visibility: hidden; }
+}
+
+@container (max-height: 125px) {
+    .bookshelf-sm .book-title { visibility: hidden; }
+}
+
+// Tumpukan buku tidur di ujung rak.
+.book-stack {
+    flex: none;
+    align-self: flex-end;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+
+    span {
+        display: block;
+        height: 13px;
+        border-radius: 2px;
+        box-shadow: inset 0 1px 0 rgba(#fff, .1);
+        background-image: linear-gradient(to bottom, rgba(#fff, .06), rgba(#000, .2));
     }
 
-    .spine-count {
-        font-size: .75rem;
-        font-weight: 600;
-        color: #fff;
-        white-space: nowrap;
+    span:first-child { width: 78px; margin-left: 6px; background-color: nth($cloth-colors, 6); }
+    span:last-child { width: 92px; background-color: nth($cloth-colors, 2); }
+}
+
+.shelf-plank {
+    position: relative;
+    height: 14px;
+    border-radius: 2px;
+    background:
+        repeating-linear-gradient(90deg, rgba(#000, .05) 0 2px, transparent 2px 23px, rgba(#fff, .04) 23px 24px, transparent 24px 61px),
+        linear-gradient(to bottom, lighten($wood, 12%) 0, $wood 3px, $wood-dark 100%);
+    box-shadow: 0 10px 16px -8px rgba(#000, .5);
+}
+
+.bookshelf-sm {
+    --book-w: 46px;
+    --book-min: 104px;
+    --book-range: 64px;
+
+    .book { padding: 7px 5px 6px; gap: 5px; }
+    .book-plate { font-size: .875rem; min-width: 80%; }
+    .book-title { font-size: .6875rem; }
+    .book-stack span:first-child { width: 54px; }
+    .book-stack span:last-child { width: 64px; }
+}
+
+@include media-breakpoint-down(md) {
+    // Di layar sempit kedelapan buku dibuat ramping agar muat tanpa digeser:
+    // 100% di sini mengacu ke lebar .books (flex-basis tiap buku).
+    .bookshelf:not(.bookshelf-sm) {
+        --book-w: max(26px, calc((100% - 30px) / 8));
+        --book-min: 104px;
+        --book-range: 72px;
+
+        .books { padding-inline: .25rem; gap: 2px; }
+        .book { padding: 6px 2px 5px; gap: 4px; }
+        .book.book-8 { margin-right: 4px; --tilt: 2deg; }
+        .book-band { height: 5px; }
+        .book-plate { font-size: .75rem; min-width: 100%; padding: 2px 0 1px; }
+        .book-title { font-size: .625rem; letter-spacing: .04em; }
+        .book-count strong { font-size: .8125rem; }
+        .book-count-unit { display: none; }
+        .book-stack { display: none; }
     }
 
-    &:hover { transform: translateY(-5px); color: #fff; }
-
-    &.is-active {
-        background-color: $gold;
-        background-image: linear-gradient(to bottom, transparent 10px, rgba($navy, .5) 10px, rgba($navy, .5) 12px, transparent 12px);
-        transform: translateY(-8px);
-
-        .spine-num, .spine-count { color: $navy-deep; }
-        .spine-label { color: rgba($navy-deep, .75); }
-    }
-
-    @include media-breakpoint-down(md) {
-        flex-basis: 58px;
-        height: calc(88px + var(--fill) * 44px);
-        padding-inline: .4rem;
-        .spine-num { font-size: 1.5rem; }
-        .spine-count { font-size: .6875rem; }
+    @container (min-height: 160px) {
+        .bookshelf:not(.bookshelf-sm) .book-title { visibility: visible; }
     }
 }
 
 .shelf-wrap {
-    background: #fff;
+    background: $surface;
     border: 1px solid $line;
     border-radius: $border-radius-lg;
     padding: 1.25rem 1.25rem 0;
+    overflow: hidden;
+
+    // Papan rak menyatu dengan tepi bawah panel.
+    .shelf-plank { margin-inline: -1.25rem; border-radius: 0; }
+
+    @include media-breakpoint-down(md) {
+        padding-inline: .75rem;
+        .shelf-plank { margin-inline: -.75rem; }
+    }
 }
 
 // ---------------------------------------------------------------------
@@ -300,7 +462,7 @@ main { flex: 1 0 auto; }
         left: 50%;
         transform: translateX(-50%);
         background: $navy;
-        color: #fff;
+        color: $cream;
         font-size: .5625rem;
         font-weight: 700;
         padding: 0 .3rem;
@@ -419,7 +581,7 @@ main { flex: 1 0 auto; }
 // Detail materi & penampil PDF
 // ---------------------------------------------------------------------
 .pdf-viewer {
-    background: #fff;
+    background: $surface;
     border: 1px solid $line;
     border-radius: $border-radius-lg;
     overflow: hidden;
@@ -437,7 +599,7 @@ main { flex: 1 0 auto; }
     .pdf-pages {
         height: min(78vh, 900px);
         overflow: auto;
-        background: #dde3ec;
+        background: #ddd5c7;
         padding: 1rem;
     }
 
@@ -445,8 +607,8 @@ main { flex: 1 0 auto; }
         margin: 0 auto 1rem;
         width: fit-content;
         max-width: 100%;
-        background: #fff;
-        box-shadow: 0 2px 10px rgba($navy-deep, .18);
+        background: #fff; // halaman PDF tetap putih
+        box-shadow: 0 2px 10px rgba($wood-dark, .22);
 
         canvas { display: block; }
     }
@@ -547,7 +709,7 @@ main { flex: 1 0 auto; }
         text-decoration: none;
 
         &:hover { background: $navy-soft; }
-        &.active { background: #fff; border-left-color: $gold; font-weight: 700; color: $navy; }
+        &.active { background: $surface; border-left-color: $gold; font-weight: 700; color: $navy; }
 
         .count {
             margin-left: auto;
@@ -610,7 +772,7 @@ main { flex: 1 0 auto; }
 
     .stat {
         padding: .9rem 1.1rem;
-        background: #fff;
+        background: $surface;
         color: inherit;
     }
 
@@ -645,28 +807,42 @@ main { flex: 1 0 auto; }
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
 
-    @include media-breakpoint-down(lg) { grid-template-columns: 1fr; }
+    @include media-breakpoint-down(lg) { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
 }
 
 .auth-aside {
     background: $navy-deep;
-    color: rgba(#fff, .82);
+    color: rgba($cream, .82);
     padding: 3rem clamp(1.5rem, 4vw, 4rem);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 2rem;
 
-    h1 { color: #fff; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -.03em; }
+    h1 { color: $cream; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 500; letter-spacing: -.01em; line-height: 1.15; }
     p { max-width: 42ch; }
 
-    .shelf { border-bottom-color: $gold; min-height: 120px; padding: 0; }
-    .spine { height: calc(70px + var(--fill) * 50px); flex-basis: 40px; }
-    .spine .spine-num { font-size: 1.25rem; }
+    .books { justify-content: flex-start; padding-inline: 0; background: none; }
 
+    // Di ponsel: teks disembunyikan, rak tetap tampil sebagai strip pendek di bawah logo.
     @include media-breakpoint-down(lg) {
-        padding: 1.5rem;
-        .shelf, .auth-aside-text { display: none; }
+        padding: 1.25rem 1.5rem 0;
+        gap: .75rem;
+
+        .auth-aside-text { display: none; }
+
+        .bookshelf-sm {
+            --book-w: clamp(24px, calc((100% - 24px) / 8), 46px);
+            --book-min: 50px;
+            --book-range: 30px;
+            max-width: 420px;
+        }
+
+        .books { padding-top: 8px; gap: 2px; min-height: 0; }
+        .book { padding: 4px 2px; gap: 3px; }
+        .book-band { height: 4px; }
+        .book-plate { font-size: .6875rem; min-width: 100%; padding: 1px 0; }
+        .book-title, .book-stack { display: none; }
     }
 }
 
@@ -677,7 +853,7 @@ main { flex: 1 0 auto; }
     padding: 2.5rem 1.25rem;
 
     .auth-card { width: 100%; max-width: 420px; }
-    h2 { font-size: 1.5rem; letter-spacing: -.02em; }
+    h2 { font-size: 1.625rem; }
 }
 
 // ---------------------------------------------------------------------
@@ -685,20 +861,21 @@ main { flex: 1 0 auto; }
 // ---------------------------------------------------------------------
 .home-hero {
     background: $navy-deep;
-    color: rgba(#fff, .85);
+    color: rgba($cream, .85);
     padding: 3.5rem 0 0;
 
     h1 {
-        color: #fff;
+        color: $cream;
         font-size: clamp(2.25rem, 5vw, 3.75rem);
-        font-weight: 800;
-        letter-spacing: -.035em;
-        line-height: 1.02;
+        font-weight: 500;
+        letter-spacing: -.015em;
+        line-height: 1.05;
         max-width: 14ch;
     }
 
     .lead { max-width: 48ch; font-size: 1.0625rem; }
-    .shelf { border-bottom-color: $gold; margin-top: 2.5rem; }
+    .bookshelf { margin-top: 2.5rem; }
+    .books { background: none; }
 }
 
 .app-footer {
@@ -723,12 +900,12 @@ main { flex: 1 0 auto; }
     border-top: 4px solid $gold;
     border-radius: $border-radius;
     padding: 1rem 1.1rem;
-    background: #fff;
+    background: $surface;
 }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
-    .spine:hover, .spine.is-active { transform: none; }
+    .book { --lift: 0px !important; }
 }
 
 // Tab bergaris bawah tetap satu baris di layar sempit; sisanya bisa digeser.
@@ -776,7 +953,7 @@ main { flex: 1 0 auto; }
         padding: .4rem .8rem;
         border: 1px solid $line;
         border-radius: 999px;
-        background: #fff;
+        background: $surface;
         color: $ink;
         font-size: .875rem;
         text-decoration: none;
@@ -786,7 +963,7 @@ main { flex: 1 0 auto; }
         &.is-active {
             background: $navy;
             border-color: $navy;
-            color: #fff;
+            color: $cream;
             .program-code { color: $gold; }
         }
     }
