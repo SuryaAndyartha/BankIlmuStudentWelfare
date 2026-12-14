@@ -10,6 +10,7 @@
     $roman = [1 => 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
     $decorative = empty($link);
     $activeSemester = (int) ($active ?? 0);
+    $tvUrl = $decorative ? null : config('bankilmu.youtube_url');
 @endphp
 <div @class(['bookshelf', 'bookshelf-sm' => ($size ?? null) === 'sm']) @if ($decorative) aria-hidden="true" @endif>
     <div class="books" @unless ($decorative) role="list" aria-label="Pilih semester" @endunless>
@@ -37,6 +38,26 @@
         @endforeach
         {{-- Dua buku tidur di ujung rak, sekadar supaya rak terasa dipakai. --}}
         <span class="book-stack" aria-hidden="true"><span></span><span></span></span>
+        @if ($tvUrl)
+            {{-- TV tabung kecil: tautan ke kanal video tutorial. --}}
+            <a class="shelf-tv" href="{{ $tvUrl }}" target="_blank" rel="noopener" data-sound-click="bookmark"
+               aria-label="Video tutorial {{ config('bankilmu.organization') }} di YouTube (tab baru)">
+                <span class="tv-antenna" aria-hidden="true"></span>
+                <span class="tv-body" aria-hidden="true">
+                    <span class="tv-screen"><i class="bi bi-play-fill"></i></span>
+                    <span class="tv-controls"><span class="tv-knob"></span><span class="tv-knob"></span><span class="tv-grille"></span></span>
+                </span>
+                <span class="tv-tag" aria-hidden="true">Video tutorial</span>
+            </a>
+        @endif
     </div>
     <div class="shelf-plank" aria-hidden="true"></div>
+    @if ($tvUrl)
+        {{-- Di layar sempit TV tidak muat di rak; gantinya secarik kertas di bawah papan. --}}
+        <a class="tv-slip" href="{{ $tvUrl }}" target="_blank" rel="noopener" data-sound-click="bookmark">
+            <i class="bi bi-tv" aria-hidden="true"></i>
+            <span>Video tutorial {{ config('bankilmu.organization') }} di YouTube</span>
+            <i class="bi bi-box-arrow-up-right small" aria-hidden="true"></i>
+        </a>
+    @endif
 </div>

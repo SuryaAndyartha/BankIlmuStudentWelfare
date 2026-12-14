@@ -50,7 +50,7 @@
 
     <div class="row g-4" data-catalog-results>
         <aside class="col-lg-3">
-            <button class="btn btn-outline-primary w-100 d-lg-none mb-2" type="button" data-bs-toggle="collapse" data-bs-target="#filterPanel" aria-expanded="false" aria-controls="filterPanel">
+            <button class="btn btn-outline-primary w-100 d-lg-none mb-2" type="button" data-bs-toggle="collapse" data-bs-target="#filterPanel" data-sound-click="kertas" aria-expanded="false" aria-controls="filterPanel">
                 <i class="bi bi-sliders me-1"></i> Filter @if ($activeCount)({{ $activeCount }} aktif)@endif
             </button>
             <form method="GET" action="{{ route('materials.index') }}" id="filterPanel" class="collapse d-lg-block filter-panel panel panel-body">
@@ -141,7 +141,7 @@
                 </form>
             </div>
 
-            <div class="panel">
+            <div class="panel paper-stack">
                 @if ($materials->isEmpty())
                     <x-empty icon="search" title="Belum ada materi yang cocok.">
                         Coba kata kunci lain atau longgarkan filter. Bila memang belum ada, <a href="{{ route('requests.index') }}">ajukan permintaan materi</a>.

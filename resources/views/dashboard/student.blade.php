@@ -17,7 +17,7 @@
     <div class="row g-4">
         <div class="col-lg-8">
             @if ($semester)
-                <section class="panel mb-4" aria-labelledby="untukSemester">
+                <section class="panel paper-stack mb-4" aria-labelledby="untukSemester">
                     <div class="panel-head">
                         <h2 id="untukSemester">Untuk semester {{ $semester }}</h2>
                         <a href="{{ route('materials.index', ['semester' => $semester]) }}" class="small">Lihat semua</a>
@@ -65,7 +65,7 @@
         </div>
 
         <aside class="col-lg-4">
-            <div class="panel mb-4">
+            <div class="panel mb-4 taped">
                 <div class="panel-head"><h2>Kontribusi Anda</h2><a href="{{ route('materials.mine') }}" class="small">Materi saya</a></div>
                 <dl class="meta-list panel-body">
                     <dt>Tayang</dt><dd class="tabular">{{ $myCounts['approved'] ?? 0 }} materi</dd>
@@ -78,7 +78,7 @@
                 </div>
             </div>
 
-            <div class="panel mb-4">
+            <div class="panel mb-4 sticky-note">
                 <div class="panel-head"><h2>Notifikasi terbaru</h2><a href="{{ route('notifications.index') }}" class="small">Semua</a></div>
                 <ul class="list-unstyled mb-0 small">
                     @forelse ($notifications as $n)

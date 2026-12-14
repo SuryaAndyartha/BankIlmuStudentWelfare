@@ -10,6 +10,9 @@ return [
     'organization_full' => env('BANKILMU_ORGANIZATION_FULL', 'Student Welfare Himpunan Mahasiswa Teknik Computer-Informatika ITS'),
     'himpunan' => env('BANKILMU_HIMPUNAN', 'HMTC ITS'),
 
+    // Kanal video tutorial; tampil sebagai TV kecil di ujung rak semester. Kosongkan untuk menyembunyikan.
+    'youtube_url' => env('BANKILMU_YOUTUBE_URL', 'https://www.youtube.com/@SWRT-HMTC'),
+
     /*
     | Program studi anggota HMTC. Empat digit pertama NRP adalah kode prodi.
     | "short" dipakai untuk label ringkas seperti "RPL 2023".

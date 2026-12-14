@@ -408,6 +408,14 @@ a.book:focus-visible { outline-offset: 3px; }
     }
 }
 
+// Tablet: delapan buku masih muat bila tumpukan buku tidur dan TV disembunyikan.
+@include media-breakpoint-between(md, lg) {
+    .bookshelf:not(.bookshelf-sm) {
+        --book-w: clamp(50px, calc((100% - 40px) / 8), 74px);
+        .book-stack { display: none; }
+    }
+}
+
 .shelf-wrap {
     background: $surface;
     border: 1px solid $line;
@@ -1032,3 +1040,307 @@ html {
     ::view-transition-new(*) { animation: none !important; }
     .btn:active { transform: none; }
 }
+
+
+// ---------------------------------------------------------------------
+// Kertas: di halaman mahasiswa (bukan .layout-staff) panel dibuat seperti
+// lembaran kertas: tepi lembut, sudut tak seragam, bayangan hangat berlapis,
+// pemisah bergaris tangan. Halaman admin tetap rapi dan padat.
+// ---------------------------------------------------------------------
+@function svg-color($c) { @return '%23' + str-slice(inspect($c), 2); }
+@function wavy-line($c, $w: 1.2) {
+    @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='6'%3E%3Cpath d='M0 3 Q6 .6 12 3 T24 3' fill='none' stroke='#{svg-color($c)}' stroke-width='#{$w}' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+// Serat kertas: noise memanjang yang sangat samar.
+$paper-fiber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .05' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .22 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+
+@mixin paper-sheet {
+    background-color: $surface;
+    background-image: $paper-fiber;
+    border: 1px solid rgba($line, .55);
+    border-radius: 4px 6px 5px 7px / 6px 4px 7px 5px;
+    box-shadow:
+        0 1px 1px rgba($wood-dark, .06),
+        0 2px 4px -1px rgba($wood-dark, .08),
+        0 14px 26px -18px rgba($wood-dark, .4);
+}
+
+body:not(.layout-staff) {
+    .panel, .shelf-wrap, .pdf-viewer, .cert-preview, .search-hero .form-control { @include paper-sheet; }
+    .search-hero .form-control { box-shadow: inset 0 1px 3px rgba($wood-dark, .08); }
+
+    .panel { position: relative; }
+
+    // Garis bawah judul panel digambar tangan.
+    .panel > .panel-head {
+        border-bottom: 0;
+        background: wavy-line($line) repeat-x left bottom / 24px 6px;
+    }
+    .panel-body.border-top { border-top: 0 !important; background: wavy-line($line) repeat-x left top / 24px 6px; }
+
+    // Entri katalog: dipisah garis putus seperti kartu katalog perpustakaan.
+    .entry {
+        border-bottom: 1px dashed rgba($muted, .3);
+        &:hover { background: rgba($gold-soft, .45); }
+    }
+
+    // Judul halaman diberi coretan bergelombang emas.
+    .page-head h1::after {
+        content: '';
+        display: block;
+        width: 7.5rem;
+        height: 7px;
+        margin-top: .4rem;
+        background: wavy-line($gold, 1.6) repeat-x left center / 24px 7px;
+        opacity: .9;
+    }
+}
+
+// Tumpukan kertas: selembar lagi mengintip miring di belakang panel.
+.paper-stack::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: darken($surface, 4%);
+    border: 1px solid rgba($line, .6);
+    box-shadow: 0 6px 14px -10px rgba($wood-dark, .35);
+    transform: rotate(-.6deg) translate(-4px, 6px);
+}
+
+// Selotip kertas di tepi atas panel.
+.taped::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 86px;
+    height: 20px;
+    transform: translateX(-50%) rotate(-2.5deg);
+    background:
+        repeating-linear-gradient(90deg, rgba(#fff, .12) 0 2px, transparent 2px 5px),
+        rgba(#e6d6b1, .78);
+    box-shadow: 0 1px 2px rgba($wood-dark, .12);
+    // Ujung selotip bergerigi seperti disobek tangan.
+    clip-path: polygon(0 8%, 4% 0, 7% 12%, 10% 2%, 90% 0, 94% 10%, 97% 0, 100% 9%, 100% 92%, 96% 100%, 93% 88%, 89% 100%, 11% 100%, 7% 90%, 3% 100%, 0 90%);
+}
+
+// Catatan tempel untuk notifikasi.
+body:not(.layout-staff) .sticky-note {
+    background-color: #efe6c6;
+    border-color: rgba($gold, .35);
+    border-radius: 2px 2px 3px 14px / 2px 2px 3px 10px;
+    transform: rotate(.5deg);
+    box-shadow: 0 1px 1px rgba($wood-dark, .08), 6px 12px 18px -14px rgba($wood-dark, .5);
+
+    > .panel-head { background-image: wavy-line(#c0ae85); }
+}
+
+// ---------------------------------------------------------------------
+// TV tabung di ujung rak: tautan ke kanal video tutorial.
+// ---------------------------------------------------------------------
+$tv-case: #6f5a44;
+
+.shelf-tv {
+    position: relative;
+    flex: none;
+    align-self: flex-end;
+    margin-left: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: $cream;
+    text-decoration: none !important;
+
+    @include media-breakpoint-down(lg) { display: none; }
+
+    &:focus-visible { outline-offset: 4px; }
+}
+
+// Antena kelinci.
+.tv-antenna {
+    position: relative;
+    width: 56px;
+    height: 26px;
+
+    &::before, &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 2px;
+        height: 30px;
+        background: linear-gradient(to top, #3b342c, #8d8274);
+        border-radius: 2px;
+        transform-origin: bottom center;
+        transition: transform .4s cubic-bezier(.3, 1.6, .5, 1);
+    }
+    &::before { transform: rotate(-28deg); }
+    &::after { transform: rotate(24deg); height: 26px; }
+}
+
+.tv-body {
+    position: relative;
+    display: flex;
+    gap: 6px;
+    width: 124px;
+    height: 90px;
+    padding: 8px;
+    border-radius: 10px 10px 7px 7px;
+    background:
+        repeating-linear-gradient(90deg, rgba(#000, .05) 0 1px, transparent 1px 6px),
+        linear-gradient(to bottom, lighten($tv-case, 8%), darken($tv-case, 6%));
+    box-shadow: inset 0 1px 0 rgba(#fff, .18), inset 0 -2px 0 rgba(#000, .2), 0 6px 10px -6px rgba(#000, .5);
+
+    // Kaki TV.
+    &::before, &::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        width: 10px;
+        height: 6px;
+        background: #3b342c;
+        border-radius: 0 0 2px 2px;
+    }
+    &::before { left: 14px; }
+    &::after { right: 14px; }
+}
+
+.tv-screen {
+    position: relative;
+    flex: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 12px / 16px;
+    background:
+        repeating-linear-gradient(to bottom, rgba(#000, .18) 0 1px, transparent 1px 3px),
+        radial-gradient(ellipse at 45% 40%, #50686a, #2b3a3c 70%);
+    box-shadow: inset 0 0 0 3px #2a241e, inset 0 0 14px rgba(#000, .55);
+    overflow: hidden;
+
+    .bi { font-size: 1.6rem; color: rgba($cream, .9); transition: color .25s ease, transform .25s ease; }
+
+    // Pantulan kaca.
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 4px 40% 50% 6px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(#fff, .16), transparent);
+    }
+}
+
+.tv-controls {
+    width: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding-top: 4px;
+}
+
+.tv-knob {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, $gold-foil, darken($gold, 18%));
+    box-shadow: 0 1px 1px rgba(#000, .35);
+    transition: transform .4s ease;
+}
+
+.tv-grille {
+    flex: 1;
+    width: 12px;
+    margin-bottom: 2px;
+    background: repeating-linear-gradient(to bottom, rgba(#000, .35) 0 1px, transparent 1px 4px);
+    border-radius: 2px;
+}
+
+// Secarik kertas bersandar di kaki TV.
+.tv-tag {
+    position: absolute;
+    left: -34px;
+    bottom: -1px;
+    padding: 3px 7px 2px;
+    font-family: $font-family-serif;
+    font-variation-settings: 'SOFT' 100;
+    font-size: .6875rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: $ink;
+    background: $surface;
+    border-radius: 2px;
+    box-shadow: 0 2px 4px -1px rgba(#000, .35);
+    transform: rotate(-7deg);
+    transform-origin: bottom left;
+}
+
+.shelf-tv:hover, .shelf-tv:focus-visible {
+    .tv-screen {
+        background:
+            repeating-linear-gradient(to bottom, rgba(#000, .14) 0 1px, transparent 1px 3px),
+            radial-gradient(ellipse at 45% 40%, #7d9a94, #34484a 72%);
+        animation: tv-flicker 1.6s steps(2) infinite;
+    }
+    .tv-screen .bi { color: $gold-foil; transform: scale(1.12); }
+    .tv-antenna::before { transform: rotate(-20deg); }
+    .tv-antenna::after { transform: rotate(32deg); }
+    .tv-knob:first-child { transform: rotate(90deg); }
+}
+
+@keyframes tv-flicker {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.08); }
+}
+
+// Pengganti TV di layar sempit: secarik kertas di bawah papan rak.
+.tv-slip {
+    display: none;
+    align-items: center;
+    gap: .5rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: .85rem auto .9rem;
+    padding: .4rem .8rem .35rem;
+    font-size: .8125rem;
+    color: $ink;
+    text-decoration: none !important;
+    background: $surface;
+    border-radius: 2px 3px 2px 4px;
+    box-shadow: 0 2px 6px -2px rgba($wood-dark, .45);
+    transform: rotate(-.8deg);
+
+    .bi-tv { color: $navy; font-size: 1rem; }
+
+    &:hover { color: $navy-deep; background: $gold-soft; }
+
+    @include media-breakpoint-down(lg) { display: flex; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shelf-tv .tv-screen { animation: none !important; }
+}
+
+// Pesan dari formulir tanpa muat ulang (soft-form.js): catatan kecil di pojok kanan bawah.
+.flash-toast {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 1080;
+    width: min(380px, calc(100vw - 2rem));
+    animation: toast-in .28s cubic-bezier(.2, .7, .3, 1) both;
+
+    > div { padding: 0 !important; margin: 0 !important; max-width: none; }
+    .alert {
+        margin: 0 !important;
+        border-radius: 3px 5px 4px 6px;
+        box-shadow: 0 10px 24px -12px rgba($wood-dark, .55);
+        transform: rotate(-.6deg);
+    }
+
+    &.is-leaving { animation: toast-out .25s ease-in both; }
+}
+
+@keyframes toast-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(8px); } }
