@@ -21,6 +21,16 @@
 </script>
 {{-- Halaman baru baru tampil setelah isi utamanya terbaca, supaya transisi tidak terputus. --}}
 <link rel="expect" href="#konten" blocking="render">
+{{-- Bila halaman ini hasil kiriman formulir bersuara, unduh suaranya sedini mungkin (lihat sound.js). --}}
+<script>
+    try {
+        const pending = JSON.parse(sessionStorage.getItem('bi-sound-next') || 'null');
+        if (pending && Date.now() - pending.at < 30000) {
+            const get = (name) => fetch(`/sound/${name}.mp3`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null);
+            window.__biSoundPrefetch = { [pending.name]: get(pending.name), gagal: get('gagal') };
+        }
+    } catch (e) { /* abaikan */ }
+</script>
 {{-- Transisi yang dibatalkan browser (mis. tab tersembunyi) tidak perlu jadi error di console. --}}
 <script>
     for (const type of ['pageswap', 'pagereveal']) {

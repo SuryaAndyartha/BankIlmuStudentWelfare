@@ -39,7 +39,7 @@
                         <a href="{{ route('materials.create', ['matkul' => $req->course_id, 'jenis' => $req->material_type_id]) }}" class="btn btn-gold btn-sm mb-3"><i class="bi bi-upload me-1"></i>Unggah materi untuk {{ $req->course->name }}</a>
 
                         @if ($candidates->isNotEmpty())
-                            <form method="POST" action="{{ route('requests.fulfill', $req) }}" class="border-top pt-3" novalidate>
+                            <form method="POST" action="{{ route('requests.fulfill', $req) }}" data-sound="berhasil" class="border-top pt-3" novalidate>
                                 @csrf
                                 <label for="material_id" class="form-label">Atau tautkan materi yang sudah tayang</label>
                                 <div class="d-flex flex-column flex-sm-row gap-2">
@@ -59,11 +59,11 @@
         </div>
 
         <aside class="col-lg-4">
-            <div class="panel panel-body text-center">
+            <div class="panel panel-body text-center" data-soft-region="vote">
                 <div class="display-6 fw-800 text-primary tabular">{{ $req->votes_count }}</div>
                 <div class="small text-secondary mb-3">mahasiswa butuh materi ini</div>
                 @can('vote', $req)
-                    <form method="POST" action="{{ route('requests.vote', $req) }}">
+                    <form method="POST" action="{{ route('requests.vote', $req) }}" data-soft-form data-sound-instant="bookmark">
                         @csrf
                         <button @class(['btn w-100', 'btn-outline-primary' => $hasVoted, 'btn-primary' => ! $hasVoted])>
                             <i class="bi bi-hand-thumbs-up{{ $hasVoted ? '-fill' : '' }} me-1"></i>{{ $hasVoted ? 'Batalkan dukungan' : 'Saya juga butuh' }}

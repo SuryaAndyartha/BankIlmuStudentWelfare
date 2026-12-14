@@ -6,6 +6,8 @@
 // Bila ada yang tidak biasa (gagal, dialihkan ke login, dsb.) browser kembali
 // memuat halaman seperti biasa, jadi tanpa JavaScript katalog tetap berfungsi.
 
+import { play } from './sound.js';
+
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let controller = null;
 
@@ -26,6 +28,7 @@ export function initCatalogNav() {
         if (url.origin !== location.origin || url.pathname !== path) return;
 
         event.preventDefault();
+        play(link.classList.contains('book') ? 'buka-buku' : 'kertas');
         navigate(url, { push: true, toResults: Boolean(link.closest('.pagination')) });
     });
 
@@ -43,6 +46,7 @@ export function initCatalogNav() {
             if (value !== '') params.append(key, value);
         }
         url.search = params.toString();
+        play('kertas');
         navigate(url, { push: true });
     });
 

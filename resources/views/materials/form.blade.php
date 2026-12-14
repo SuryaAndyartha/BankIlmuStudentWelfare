@@ -18,7 +18,7 @@
 
     <div class="row g-4">
         <div class="col-lg-8">
-            <form method="POST" action="{{ $editing ? route('materials.update', $material) : route('materials.store') }}" enctype="multipart/form-data" class="panel panel-body" novalidate>
+            <form method="POST" action="{{ $editing ? route('materials.update', $material) : route('materials.store') }}" enctype="multipart/form-data" data-sound="berhasil" class="panel panel-body" novalidate>
                 @csrf
                 @if ($editing) @method('PUT') @endif
 

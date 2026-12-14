@@ -1,4 +1,6 @@
 import * as bootstrap from 'bootstrap';
+import { initSound } from './modules/sound.js';
+import { initSoftForms } from './modules/soft-form.js';
 
 window.bootstrap = bootstrap;
 
@@ -25,14 +27,17 @@ document.querySelectorAll('[data-source-switch]').forEach((root) => {
     sync();
 });
 
-// Pilihan bintang rating: perbarui label teks saat dipilih.
-document.querySelectorAll('[data-rating-input]').forEach((group) => {
-    const label = group.querySelector('[data-rating-label]');
+// Pilihan bintang rating: perbarui label teks saat dipilih (didelegasikan, karena
+// bagian ulasan bisa diganti tanpa muat ulang oleh soft-form.js).
+document.addEventListener('change', (e) => {
+    const group = e.target.closest('[data-rating-input]');
+    const label = group?.querySelector('[data-rating-label]');
     const words = ['', 'Kurang', 'Cukup', 'Baik', 'Sangat baik', 'Luar biasa'];
-    group.addEventListener('change', (e) => {
-        if (e.target.name === 'rating' && label) label.textContent = words[e.target.value] ?? '';
-    });
+    if (label && e.target.name === 'rating') label.textContent = words[e.target.value] ?? '';
 });
+
+initSound();
+initSoftForms();
 
 // Modul berat dimuat hanya bila dibutuhkan halaman.
 if (document.querySelector('[data-chart]')) {

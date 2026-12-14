@@ -26,6 +26,11 @@
                 </ul>
                 <div class="d-flex align-items-lg-center flex-column flex-lg-row gap-2 gap-lg-3 pb-3 pb-lg-0">
                     <a href="{{ route('materials.create') }}" class="btn btn-gold btn-sm"><i class="bi bi-upload me-1" aria-hidden="true"></i> Unggah materi</a>
+                    {{-- Muncul setelah JavaScript siap (resources/js/modules/sound.js). --}}
+                    <button type="button" class="nav-link text-white-50 px-0 border-0 bg-transparent text-start" data-sound-toggle hidden aria-pressed="true" aria-label="Suara interaksi">
+                        <i class="bi bi-volume-up fs-5" aria-hidden="true"></i>
+                        <span class="d-lg-none ms-1">Suara</span>
+                    </button>
                     <a href="{{ route('notifications.index') }}" class="nav-link text-white-50 px-0 position-relative" aria-label="Notifikasi{{ $navUnread ? ", {$navUnread} belum dibaca" : '' }}">
                         <i class="bi bi-bell fs-5" aria-hidden="true"></i>
                         <span class="d-lg-none ms-1">Notifikasi</span>

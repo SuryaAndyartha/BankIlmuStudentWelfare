@@ -16,6 +16,8 @@ class ReviewController extends Controller
         $data = $request->validate([
             'rating' => ['required', 'integer', 'between:1,5'],
             'comment' => ['nullable', 'string', 'max:1000'],
+        ], [
+            'rating.required' => 'Pilih jumlah bintang dulu.',
         ]);
 
         Review::updateOrCreate(

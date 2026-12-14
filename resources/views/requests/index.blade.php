@@ -66,7 +66,7 @@
         </div>
 
         <aside class="col-lg-4">
-            <form method="POST" action="{{ route('requests.store') }}" class="panel" novalidate id="ajukan">
+            <form method="POST" action="{{ route('requests.store') }}" data-sound="pensil" class="panel" novalidate id="ajukan">
                 @csrf
                 <div class="panel-head"><h2>Ajukan permintaan</h2></div>
                 <div class="panel-body">

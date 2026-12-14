@@ -90,14 +90,14 @@
                 </section>
             @endif
 
-            <section class="mt-4" id="ulasan" aria-labelledby="judulUlasan">
+            <section class="mt-4" id="ulasan" aria-labelledby="judulUlasan" data-soft-region="ulasan">
                 <div class="d-flex align-items-baseline justify-content-between mb-2">
                     <h2 class="h5 mb-0" id="judulUlasan">Ulasan</h2>
                     <x-stars :value="$material->reviews_avg_rating" :count="$material->reviews_count" />
                 </div>
 
                 @can('review', $material)
-                    <form method="POST" action="{{ route('reviews.store', $material) }}" class="panel panel-body mb-3" novalidate>
+                    <form method="POST" action="{{ route('reviews.store', $material) }}" data-soft-form data-sound="pensil" class="panel panel-body mb-3" novalidate>
                         @csrf
                         <fieldset class="mb-2" data-rating-input>
                             <legend class="form-label mb-1">{{ $myReview ? 'Ubah ulasan Anda' : 'Seberapa membantu materi ini?' }}</legend>
@@ -144,15 +144,15 @@
             </section>
         </div>
 
-        <aside class="col-lg-4">
-            <div class="panel panel-body mb-3">
+        <aside class="col-lg-4" data-soft-region="sidebar">
+            <div class="panel panel-body mb-3 taped">
                 @if ($file)
                     <a href="{{ route('materials.download', $material) }}" class="btn btn-gold w-100 py-2 mb-2" @if ($file->isExternal()) target="_blank" rel="noopener" @endif>
                         <i class="bi bi-{{ $file->isExternal() ? 'box-arrow-up-right' : 'download' }} me-1" aria-hidden="true"></i>
                         {{ $file->isExternal() ? 'Buka link Drive' : 'Unduh ('.$file->humanSize().')' }}
                     </a>
                 @endif
-                <form method="POST" action="{{ route('bookmarks.toggle', $material) }}">
+                <form method="POST" action="{{ route('bookmarks.toggle', $material) }}" data-soft-form data-sound-instant="bookmark">
                     @csrf
                     <button class="btn btn-outline-primary w-100">
                         <i class="bi bi-bookmark{{ $isBookmarked ? '-fill' : '' }} me-1" aria-hidden="true"></i>
@@ -215,12 +215,12 @@
             @endif
 
             @can('report', $material)
-                <details class="panel panel-body small">
+                <details class="panel panel-body small" @if ($errors->hasAny(['reason', 'details'])) open @endif>
                     <summary class="fw-semibold">Laporkan masalah pada materi ini</summary>
                     @if ($hasOpenReport)
                         <p class="text-secondary mt-2 mb-0">Laporan Anda sedang ditinjau moderator.</p>
                     @else
-                        <form method="POST" action="{{ route('material-reports.store', $material) }}" class="mt-2" novalidate>
+                        <form method="POST" action="{{ route('material-reports.store', $material) }}" data-soft-form data-sound="kertas" class="mt-2" novalidate>
                             @csrf
                             <label for="reason" class="form-label">Masalahnya</label>
                             <select id="reason" name="reason" class="form-select form-select-sm mb-2 @error('reason') is-invalid @enderror">

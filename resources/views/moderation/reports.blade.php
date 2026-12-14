@@ -32,7 +32,7 @@
 
             @if ($report->status === 'open')
                 @can('handle', $report)
-                    <form method="POST" action="{{ route('moderation.reports.handle', $report) }}" class="row g-2 align-items-start" novalidate>
+                    <form method="POST" action="{{ route('moderation.reports.handle', $report) }}" data-sound="kertas" class="row g-2 align-items-start" novalidate>
                         @csrf
                         <div class="col-md-3">
                             <label class="visually-hidden" for="act{{ $report->id }}">Tindakan</label>

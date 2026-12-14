@@ -8,7 +8,7 @@
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
     @include('partials.head-extras')
 </head>
-<body>
+<body @hasSection('staff') class="layout-staff" @endif>
     <a href="#konten" class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-gold btn-sm" style="z-index: 2000">Lewati ke konten</a>
 
     @include('partials.nav')
@@ -19,13 +19,13 @@
                 <div class="staff-shell">
                     <aside>@include('partials.staff-nav')</aside>
                     <div class="min-w-0">
-                        @include('partials.flash')
+                        <div data-soft-region="flash">@include('partials.flash')</div>
                         @yield('content')
                     </div>
                 </div>
             </div>
         @else
-            @include('partials.flash', ['wrap' => true])
+            <div data-soft-region="flash">@include('partials.flash', ['wrap' => true])</div>
             @yield('content')
         @endif
     </main>
