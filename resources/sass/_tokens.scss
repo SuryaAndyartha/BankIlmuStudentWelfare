@@ -1,0 +1,98 @@
+// =====================================================================
+// Bank Ilmu: design token (variabel Sass Bootstrap)
+// Identitas: biru tua untuk struktur, emas untuk aksi utama & status aktif.
+// =====================================================================
+
+// Palet inti
+$navy:        #142b4c;   // biru tua: struktur, judul, tombol utama
+$navy-deep:   #0d1e37;   // bilah navigasi
+$navy-soft:   #e6ebf3;   // latar seleksi/hover
+$gold:        #c8962e;   // emas: aksi utama, status aktif
+$gold-ink:    #85600f;   // emas untuk teks di atas latar terang (kontras AA)
+$gold-soft:   #f6ecd6;   // latar sorotan emas
+$paper:       #f3f5f9;   // latar halaman (abu kebiruan dingin)
+$ink:         #1d2b44;   // teks utama
+$muted:       #5a6880;   // teks sekunder
+$line:        #d9dfe8;   // garis & border
+
+// Warna status
+$green:       #2f7a5f;
+$red:         #b4432f;
+$blue:        #3b6ea5;
+
+// ---- Pemetaan ke variabel Bootstrap ---------------------------------
+$primary:   $navy;
+$secondary: $muted;
+$success:   $green;
+$danger:    $red;
+$warning:   $gold;
+$info:      $blue;
+$light:     $paper;
+$dark:      $navy-deep;
+
+$body-bg:    $paper;
+$body-color: $ink;
+$border-color: $line;
+$secondary-color: $muted;
+
+$link-color: $navy;
+$link-hover-color: darken($navy, 8%);
+$link-decoration: none;
+$link-hover-decoration: underline;
+
+$font-family-sans-serif: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$font-size-base: .9375rem;          // 15px: padat tapi nyaman dibaca
+$line-height-base: 1.6;
+$headings-font-weight: 700;
+$headings-color: $navy;
+$headings-line-height: 1.2;
+$h1-font-size: 2rem;
+$h2-font-size: 1.5rem;
+$h3-font-size: 1.25rem;
+$h4-font-size: 1.0625rem;
+$h5-font-size: 1rem;
+$h6-font-size: .9375rem;
+$small-font-size: .8125rem;
+$display-font-weight: 800;
+$display-line-height: 1.05;
+
+$border-radius:    .5rem;
+$border-radius-sm: .375rem;
+$border-radius-lg: .75rem;
+$border-radius-xl: 1rem;
+
+$box-shadow-sm: 0 1px 2px rgba($navy, .06);
+$box-shadow:    0 6px 18px -8px rgba($navy, .25);
+
+$focus-ring-color: rgba($gold, .45);
+$focus-ring-width: .2rem;
+$input-focus-border-color: $gold;
+$input-border-color: $line;
+$input-placeholder-color: #8a95a8;
+$form-label-font-weight: 600;
+$form-label-font-size: .875rem;
+
+$btn-font-weight: 600;
+$btn-padding-x: 1rem;
+$btn-padding-y: .45rem;
+
+$navbar-dark-color: rgba(#fff, .78);
+$navbar-dark-hover-color: #fff;
+$navbar-dark-active-color: #fff;
+
+$table-cell-padding-y-sm: .4rem;
+$table-cell-padding-x-sm: .5rem;
+$table-th-font-weight: 600;
+$table-striped-bg-factor: .03;
+
+$badge-font-weight: 600;
+$badge-border-radius: .375rem;
+
+$card-border-color: $line;
+$card-cap-bg: #fff;
+
+$pagination-color: $navy;
+$pagination-active-bg: $navy;
+$pagination-active-border-color: $navy;
+
+$progress-bar-bg: $gold;

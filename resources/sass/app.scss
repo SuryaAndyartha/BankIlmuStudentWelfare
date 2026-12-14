@@ -1,0 +1,811 @@
+// Font di-bundle lokal (tanpa CDN).
+@import '@fontsource-variable/plus-jakarta-sans';
+
+@import 'tokens';
+@import 'bootstrap/scss/bootstrap';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+// ---------------------------------------------------------------------
+// Variabel CSS untuk JS (Chart.js) & komponen
+// ---------------------------------------------------------------------
+:root {
+    --bi-navy: #{$navy};
+    --bi-navy-deep: #{$navy-deep};
+    --bi-navy-soft: #{$navy-soft};
+    --bi-gold: #{$gold};
+    --bi-gold-ink: #{$gold-ink};
+    --bi-gold-soft: #{$gold-soft};
+    --bi-line: #{$line};
+    --bi-muted: #{$muted};
+    --bi-paper: #{$paper};
+}
+
+body {
+    font-feature-settings: 'ss01' on;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1 0 auto; }
+
+:focus-visible {
+    outline: 2px solid $gold;
+    outline-offset: 2px;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+.text-gold { color: $gold-ink !important; }
+.bg-gold-soft { background-color: $gold-soft !important; }
+.bg-navy-soft { background-color: $navy-soft !important; }
+.fw-800 { font-weight: 800; }
+.min-w-0 { min-width: 0; }
+
+.btn-gold {
+    @include button-variant($gold, $gold, $navy, lighten($gold, 6%), lighten($gold, 6%), $navy-deep);
+}
+
+.btn-quiet {
+    --bs-btn-color: #{$navy};
+    --bs-btn-hover-bg: #{$navy-soft};
+    --bs-btn-hover-color: #{$navy};
+    --bs-btn-active-bg: #{$navy-soft};
+    --bs-btn-padding-x: .6rem;
+}
+
+// ---------------------------------------------------------------------
+// Navigasi utama
+// ---------------------------------------------------------------------
+.app-nav {
+    background: $navy-deep;
+    border-bottom: 3px solid $gold;
+
+    .navbar-brand {
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+        font-weight: 800;
+        letter-spacing: -.01em;
+        color: #fff;
+    }
+
+    .brand-sub {
+        display: block;
+        font-size: .6875rem;
+        font-weight: 500;
+        color: rgba(#fff, .6);
+        letter-spacing: 0;
+        line-height: 1;
+    }
+
+    .nav-link {
+        font-weight: 600;
+        font-size: .875rem;
+        padding-block: .9rem !important;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -3px;
+
+        &.active { border-bottom-color: $gold; }
+    }
+
+    .nav-count {
+        background: $gold;
+        color: $navy-deep;
+        font-size: .6875rem;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: .05rem .4rem;
+        margin-left: .25rem;
+        vertical-align: 1px;
+    }
+
+    .dropdown-menu { font-size: .875rem; }
+
+    @include media-breakpoint-down(lg) {
+        .nav-link { padding-block: .55rem !important; border-bottom: 0; margin: 0; }
+        .nav-link.active { color: $gold !important; }
+    }
+}
+
+// Placeholder logo himpunan (ganti dengan aset resmi bila tersedia).
+.brand-mark {
+    width: 34px;
+    height: 34px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: $gold;
+    color: $navy-deep;
+    font-weight: 800;
+    font-size: .875rem;
+    border-radius: 6px;
+    letter-spacing: -.04em;
+
+    &.brand-mark-lg { width: 52px; height: 52px; font-size: 1.25rem; border-radius: 8px; }
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+    background: $navy-soft;
+    color: $navy;
+    font-size: .75rem;
+    font-weight: 700;
+    flex: none;
+}
+
+// ---------------------------------------------------------------------
+// Kepala halaman & panel
+// ---------------------------------------------------------------------
+.page-head {
+    padding: 1.75rem 0 1.25rem;
+
+    h1 { font-size: 1.75rem; margin-bottom: .25rem; letter-spacing: -.02em; }
+    p { color: $muted; margin: 0; max-width: 62ch; }
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: $border-radius-lg;
+
+    > .panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: .85rem 1.1rem;
+        border-bottom: 1px solid $line;
+
+        h2, h3 { font-size: 1rem; margin: 0; }
+    }
+}
+
+// Boleh dipakai sebagai anak .panel maupun digabung: class="panel panel-body".
+.panel-body { padding: 1.1rem; }
+
+.empty {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: $muted;
+
+    .bi { font-size: 1.75rem; color: $navy; opacity: .5; display: block; margin-bottom: .5rem; }
+    strong { display: block; color: $ink; margin-bottom: .25rem; }
+}
+
+// ---------------------------------------------------------------------
+// Rak semester: elemen khas katalog (punggung buku per semester)
+// ---------------------------------------------------------------------
+.shelf {
+    display: flex;
+    align-items: flex-end;
+    gap: .45rem;
+    padding: 0 .5rem;
+    border-bottom: 7px solid $navy-deep;
+    border-radius: 0 0 3px 3px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    min-height: 168px;
+}
+
+.spine {
+    --fill: .5;
+    flex: 1 0 70px;
+    height: calc(104px + var(--fill) * 60px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: .55rem .55rem .5rem;
+    border-radius: 4px 4px 0 0;
+    background-color: $navy;
+    // Dua pita emas tipis seperti hiasan punggung buku.
+    background-image:
+        linear-gradient(to bottom, transparent 10px, rgba($gold, .85) 10px, rgba($gold, .85) 12px, transparent 12px),
+        linear-gradient(to top, transparent 26px, rgba($gold, .55) 26px, rgba($gold, .55) 27px, transparent 27px);
+    color: #fff;
+    text-decoration: none !important;
+    transition: transform .18s ease, background-color .18s ease;
+
+    &:nth-child(3n + 2) { background-color: #1b3863; }
+    &:nth-child(3n + 3) { background-color: #102441; }
+
+    .spine-num {
+        font-size: 1.9rem;
+        font-weight: 800;
+        line-height: 1;
+        color: $gold;
+        margin-top: .5rem;
+        letter-spacing: -.04em;
+    }
+
+    .spine-label {
+        font-size: .6875rem;
+        color: rgba(#fff, .7);
+        line-height: 1.25;
+    }
+
+    .spine-count {
+        font-size: .75rem;
+        font-weight: 600;
+        color: #fff;
+        white-space: nowrap;
+    }
+
+    &:hover { transform: translateY(-5px); color: #fff; }
+
+    &.is-active {
+        background-color: $gold;
+        background-image: linear-gradient(to bottom, transparent 10px, rgba($navy, .5) 10px, rgba($navy, .5) 12px, transparent 12px);
+        transform: translateY(-8px);
+
+        .spine-num, .spine-count { color: $navy-deep; }
+        .spine-label { color: rgba($navy-deep, .75); }
+    }
+
+    @include media-breakpoint-down(md) {
+        flex-basis: 58px;
+        height: calc(88px + var(--fill) * 44px);
+        padding-inline: .4rem;
+        .spine-num { font-size: 1.5rem; }
+        .spine-count { font-size: .6875rem; }
+    }
+}
+
+.shelf-wrap {
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: $border-radius-lg;
+    padding: 1.25rem 1.25rem 0;
+}
+
+// ---------------------------------------------------------------------
+// Entri katalog (seperti kartu katalog perpustakaan, dalam satu daftar)
+// ---------------------------------------------------------------------
+.entry-list { list-style: none; margin: 0; padding: 0; }
+
+.entry {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: .25rem 1rem;
+    padding: 1rem 1.1rem;
+    border-bottom: 1px solid $line;
+    position: relative;
+
+    &:last-child { border-bottom: 0; }
+    &:hover { background: lighten($navy-soft, 4%); }
+
+    @include media-breakpoint-down(md) {
+        grid-template-columns: 40px minmax(0, 1fr);
+        .entry-meta { grid-column: 2; flex-direction: row; justify-content: flex-start; gap: 1rem; text-align: left; }
+    }
+}
+
+.entry-icon {
+    width: 44px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 4px 10px 4px 4px;
+    background: $navy-soft;
+    color: $navy;
+    font-size: 1.2rem;
+    position: relative;
+
+    .ext {
+        position: absolute;
+        bottom: -6px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: $navy;
+        color: #fff;
+        font-size: .5625rem;
+        font-weight: 700;
+        padding: 0 .3rem;
+        border-radius: 3px;
+        line-height: 1.5;
+    }
+
+    @include media-breakpoint-down(md) { width: 40px; height: 48px; }
+}
+
+.entry-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: $navy;
+    line-height: 1.3;
+    margin: 0 0 .2rem;
+
+    a { color: inherit; }
+    a::after { content: ''; position: absolute; inset: 0; } // seluruh baris bisa diklik
+}
+
+.entry-course {
+    font-size: .8125rem;
+    color: $muted;
+    margin-bottom: .35rem;
+
+    .code { font-weight: 700; color: $ink; }
+}
+
+.entry-desc {
+    font-size: .875rem;
+    color: $muted;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.entry-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: .2rem;
+    font-size: .8125rem;
+    color: $muted;
+    text-align: right;
+    white-space: nowrap;
+
+    .downloads { font-weight: 700; color: $ink; }
+}
+
+.entry-actions { position: relative; z-index: 2; }
+
+.type-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    font-size: .75rem;
+    font-weight: 600;
+    color: $navy;
+    background: $navy-soft;
+    border-radius: 4px;
+    padding: .1rem .45rem;
+    white-space: nowrap;
+}
+
+.year-tag {
+    font-size: .75rem;
+    font-weight: 600;
+    color: $gold-ink;
+    background: $gold-soft;
+    border-radius: 4px;
+    padding: .1rem .45rem;
+}
+
+.stars {
+    color: $gold;
+    white-space: nowrap;
+    letter-spacing: .02em;
+
+    .bi { font-size: .8em; }
+}
+
+// ---------------------------------------------------------------------
+// Filter katalog
+// ---------------------------------------------------------------------
+.filter-panel {
+    @include media-breakpoint-up(lg) {
+        position: sticky;
+        top: 1rem;
+    }
+
+    .form-check { font-size: .875rem; }
+    .filter-title { font-size: .8125rem; font-weight: 700; color: $navy; margin-bottom: .5rem; }
+}
+
+.search-hero {
+    .form-control {
+        font-size: 1.0625rem;
+        padding: .8rem 1rem .8rem 2.75rem;
+        border-width: 2px;
+    }
+
+    .bi-search {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: $muted;
+    }
+}
+
+// ---------------------------------------------------------------------
+// Detail materi & penampil PDF
+// ---------------------------------------------------------------------
+.pdf-viewer {
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+
+    .pdf-toolbar {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        padding: .5rem .75rem;
+        border-bottom: 1px solid $line;
+        font-size: .8125rem;
+        color: $muted;
+    }
+
+    .pdf-pages {
+        height: min(78vh, 900px);
+        overflow: auto;
+        background: #dde3ec;
+        padding: 1rem;
+    }
+
+    .pdf-page {
+        margin: 0 auto 1rem;
+        width: fit-content;
+        max-width: 100%;
+        background: #fff;
+        box-shadow: 0 2px 10px rgba($navy-deep, .18);
+
+        canvas { display: block; }
+    }
+
+    &.is-error .pdf-pages { display: grid; place-items: center; height: 240px; }
+
+    @include media-breakpoint-down(md) {
+        .pdf-pages { height: 62vh; padding: .5rem; }
+    }
+}
+
+.meta-list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: .45rem 1rem;
+    font-size: .875rem;
+    margin: 0;
+
+    dt { color: $muted; font-weight: 500; }
+    dd { margin: 0; color: $ink; font-weight: 600; }
+}
+
+.status-line {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .8125rem;
+    font-weight: 600;
+
+    &::before {
+        content: '';
+        width: .5rem;
+        height: .5rem;
+        border-radius: 50%;
+        background: currentColor;
+    }
+}
+
+// Input rating bintang (radio dibalik supaya hover mewarnai bintang sebelumnya).
+.star-input {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: .15rem;
+
+    input { position: absolute; opacity: 0; pointer-events: none; }
+
+    label {
+        font-size: 1.5rem;
+        color: $line;
+        cursor: pointer;
+        line-height: 1;
+    }
+
+    label:hover,
+    label:hover ~ label,
+    input:checked ~ label { color: $gold; }
+
+    input:focus-visible + label { outline: 2px solid $gold; outline-offset: 2px; border-radius: 3px; }
+}
+
+.review {
+    padding: 1rem 0;
+    border-bottom: 1px solid $line;
+
+    &:last-child { border-bottom: 0; }
+}
+
+// ---------------------------------------------------------------------
+// Area pengelola (moderator & admin): utilitarian, padat data
+// ---------------------------------------------------------------------
+.staff-shell {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-top: 1.5rem;
+
+    @include media-breakpoint-down(lg) { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+
+.staff-nav {
+    font-size: .875rem;
+
+    .staff-nav-group {
+        font-size: .75rem;
+        font-weight: 700;
+        color: $muted;
+        margin: 1rem 0 .35rem .65rem;
+    }
+
+    a {
+        display: flex;
+        align-items: center;
+        gap: .55rem;
+        padding: .45rem .65rem;
+        color: $ink;
+        border-radius: $border-radius-sm;
+        border-left: 3px solid transparent;
+        text-decoration: none;
+
+        &:hover { background: $navy-soft; }
+        &.active { background: #fff; border-left-color: $gold; font-weight: 700; color: $navy; }
+
+        .count {
+            margin-left: auto;
+            background: $gold;
+            color: $navy-deep;
+            font-size: .6875rem;
+            font-weight: 700;
+            border-radius: 999px;
+            padding: 0 .4rem;
+        }
+    }
+
+    @include media-breakpoint-down(lg) {
+        display: flex;
+        gap: .25rem;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: .25rem;
+        border-bottom: 1px solid $line;
+
+        .staff-nav-group { display: none; }
+        a.active { border-left-color: transparent; border-bottom: 2px solid $gold; border-radius: 0; }
+    }
+}
+
+.table-dense {
+    font-size: .8125rem;
+    margin: 0;
+
+    > :not(caption) > * > * { padding: .5rem .65rem; }
+
+    thead th {
+        font-size: .75rem;
+        font-weight: 700;
+        color: $muted;
+        background: $paper;
+        border-bottom-width: 1px;
+        white-space: nowrap;
+    }
+
+    td { vertical-align: middle; }
+    .cell-title { font-weight: 600; color: $navy; }
+}
+
+.stat-strip {
+    --cols: 4;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: 1px; // garis pemisah antarsel berasal dari celah grid
+    background: $line;
+    border: 1px solid $line;
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+
+    &.stat-strip-3 { --cols: 3; }
+    &.stat-strip-6 {
+        --cols: 3;
+        @include media-breakpoint-up(xxl) { --cols: 6; }
+    }
+
+    .stat {
+        padding: .9rem 1.1rem;
+        background: #fff;
+        color: inherit;
+    }
+
+    a.stat:hover { background: $navy-soft; }
+
+    .stat-value {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: $navy;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label { font-size: .8125rem; color: $muted; }
+
+    .stat.is-alert .stat-value { color: $gold-ink; }
+
+    @include media-breakpoint-down(md) {
+        --cols: 2;
+        &.stat-strip-3 { --cols: 3; }
+        &.stat-strip-6 { --cols: 2; }
+    }
+}
+
+.chart-box { position: relative; height: 240px; }
+
+// ---------------------------------------------------------------------
+// Halaman autentikasi
+// ---------------------------------------------------------------------
+.auth-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+
+    @include media-breakpoint-down(lg) { grid-template-columns: 1fr; }
+}
+
+.auth-aside {
+    background: $navy-deep;
+    color: rgba(#fff, .82);
+    padding: 3rem clamp(1.5rem, 4vw, 4rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+
+    h1 { color: #fff; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -.03em; }
+    p { max-width: 42ch; }
+
+    .shelf { border-bottom-color: $gold; min-height: 120px; padding: 0; }
+    .spine { height: calc(70px + var(--fill) * 50px); flex-basis: 40px; }
+    .spine .spine-num { font-size: 1.25rem; }
+
+    @include media-breakpoint-down(lg) {
+        padding: 1.5rem;
+        .shelf, .auth-aside-text { display: none; }
+    }
+}
+
+.auth-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.25rem;
+
+    .auth-card { width: 100%; max-width: 420px; }
+    h2 { font-size: 1.5rem; letter-spacing: -.02em; }
+}
+
+// ---------------------------------------------------------------------
+// Beranda publik
+// ---------------------------------------------------------------------
+.home-hero {
+    background: $navy-deep;
+    color: rgba(#fff, .85);
+    padding: 3.5rem 0 0;
+
+    h1 {
+        color: #fff;
+        font-size: clamp(2.25rem, 5vw, 3.75rem);
+        font-weight: 800;
+        letter-spacing: -.035em;
+        line-height: 1.02;
+        max-width: 14ch;
+    }
+
+    .lead { max-width: 48ch; font-size: 1.0625rem; }
+    .shelf { border-bottom-color: $gold; margin-top: 2.5rem; }
+}
+
+.app-footer {
+    font-size: .8125rem;
+    color: $muted;
+    border-top: 1px solid $line;
+    padding: 1.25rem 0;
+    margin-top: 3rem;
+}
+
+.leader-rank {
+    width: 2rem;
+    font-weight: 800;
+    color: $muted;
+    font-variant-numeric: tabular-nums;
+
+    &.is-top { color: $gold-ink; }
+}
+
+.cert-preview {
+    border: 1px solid $line;
+    border-top: 4px solid $gold;
+    border-radius: $border-radius;
+    padding: 1rem 1.1rem;
+    background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .spine:hover, .spine.is-active { transform: none; }
+}
+
+// Tab bergaris bawah tetap satu baris di layar sempit; sisanya bisa digeser.
+.nav-underline {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+    &::-webkit-scrollbar { display: none; }
+}
+
+// ---- Prodi ------------------------------------------------------------
+// Label prodi pada kartu materi dan tabel. Mata kuliah bersama memakai garis putus-putus.
+.program-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: .6875rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: $navy;
+    border: 1px solid rgba($navy, .35);
+    border-radius: 4px;
+    padding: 0 .35rem;
+    line-height: 1.45;
+    white-space: nowrap;
+
+    &.is-shared {
+        color: $muted;
+        border-style: dashed;
+        border-color: $line;
+        font-weight: 600;
+    }
+}
+
+// Pemilih prodi di atas rak semester: segmen dengan kode prodi tebal.
+.program-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+
+    .program-option {
+        display: inline-flex;
+        align-items: center;
+        gap: .45rem;
+        padding: .4rem .8rem;
+        border: 1px solid $line;
+        border-radius: 999px;
+        background: #fff;
+        color: $ink;
+        font-size: .875rem;
+        text-decoration: none;
+
+        &:hover { border-color: $navy; }
+
+        &.is-active {
+            background: $navy;
+            border-color: $navy;
+            color: #fff;
+            .program-code { color: $gold; }
+        }
+    }
+
+    .program-code {
+        font-weight: 800;
+        color: $navy;
+        font-size: .8125rem;
+    }
+
+    .program-own { font-size: .75rem; opacity: .7; }
+
+    @include media-breakpoint-down(md) {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        &::-webkit-scrollbar { display: none; }
+        // Di layar sempit cukup kode prodinya.
+        .program-option:not(:first-child) .program-name { display: none; }
+        .program-option { flex-shrink: 0; }
+    }
+}
