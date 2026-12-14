@@ -69,6 +69,8 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .serif {
 // Navigasi utama
 // ---------------------------------------------------------------------
 .app-nav {
+    // Di atas panel kertas (position: relative) supaya dropdown tidak tertimpa.
+    z-index: $zindex-sticky;
     background: $navy-deep;
     border-bottom: 3px solid $gold;
 
@@ -219,8 +221,6 @@ $book-widths: (1, .92, 1.08, 1, .95, 1.05, .88, 1);
     overflow-x: auto;
     scrollbar-width: none;
     &::-webkit-scrollbar { display: none; }
-    // Bayangan dinding rak di belakang buku.
-    background: linear-gradient(to top, rgba($wood-dark, .16), transparent 46px);
 }
 
 .book {
@@ -369,7 +369,7 @@ a.book:focus-visible { outline-offset: 3px; }
     background:
         repeating-linear-gradient(90deg, rgba(#000, .05) 0 2px, transparent 2px 23px, rgba(#fff, .04) 23px 24px, transparent 24px 61px),
         linear-gradient(to bottom, lighten($wood, 12%) 0, $wood 3px, $wood-dark 100%);
-    box-shadow: 0 10px 16px -8px rgba(#000, .5);
+    box-shadow: 0 6px 10px -6px rgba($wood-dark, .3);
 }
 
 .bookshelf-sm {
