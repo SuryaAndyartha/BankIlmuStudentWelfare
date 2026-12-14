@@ -9,7 +9,8 @@
 @endphp
 
 @section('content')
-<div class="container-xl">
+<div class="container-xl" data-catalog>
+    <p class="visually-hidden" aria-live="polite" data-catalog-status></p>
     <div class="page-head">
         <h1>Katalog materi</h1>
         <p>Pilih semester di rak, atau cari langsung dengan nama mata kuliah, kode, topik, atau nama dosen.</p>
@@ -47,7 +48,7 @@
         ])
     </div>
 
-    <div class="row g-4">
+    <div class="row g-4" data-catalog-results>
         <aside class="col-lg-3">
             <button class="btn btn-outline-primary w-100 d-lg-none mb-2" type="button" data-bs-toggle="collapse" data-bs-target="#filterPanel" aria-expanded="false" aria-controls="filterPanel">
                 <i class="bi bi-sliders me-1"></i> Filter @if ($activeCount)({{ $activeCount }} aktif)@endif
@@ -131,7 +132,7 @@
                         @endif
                     @endforeach
                     <label for="urut" class="small text-secondary text-nowrap">Urutkan</label>
-                    <select id="urut" name="urut" class="form-select form-select-sm" onchange="this.form.submit()">
+                    <select id="urut" name="urut" class="form-select form-select-sm" onchange="this.form.requestSubmit()">
                         @foreach ($sorts as $key => $label)
                             <option value="{{ $key }}" @selected($sort === $key)>{{ $label }}</option>
                         @endforeach

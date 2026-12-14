@@ -38,6 +38,9 @@ document.querySelectorAll('[data-rating-input]').forEach((group) => {
 if (document.querySelector('[data-chart]')) {
     import('./modules/charts.js').then((m) => m.initCharts());
 }
+if (document.querySelector('[data-catalog]')) {
+    import('./modules/catalog-nav.js').then((m) => m.initCatalogNav());
+}
 if (document.querySelector('[data-pdf-viewer]')) {
     import('./modules/pdf-viewer.js').then((m) => m.initPdfViewers());
 }

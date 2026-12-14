@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') | Bank Ilmu {{ config('bankilmu.himpunan') }}</title>
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+    @include('partials.head-extras')
 </head>
 <body>
 <div class="auth-shell">
@@ -22,7 +23,7 @@
         </div>
         @include('partials.shelf', ['shelf' => [1 => 6, 9, 5, 10, 7, 4, 8, 3], 'link' => null, 'size' => 'sm'])
     </aside>
-    <main class="auth-main">
+    <main class="auth-main" id="konten">
         <div class="auth-card">
             @if (session('status'))
                 <div class="alert alert-success small" role="status">{{ session('status') }}</div>

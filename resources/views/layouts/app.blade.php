@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ trim($__env->yieldContent('title')) ? trim($__env->yieldContent('title')).' | ' : '' }}Bank Ilmu {{ config('bankilmu.himpunan') }}</title>
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+    @include('partials.head-extras')
 </head>
 <body>
     <a href="#konten" class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-gold btn-sm" style="z-index: 2000">Lewati ke konten</a>
