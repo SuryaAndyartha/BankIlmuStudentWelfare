@@ -906,7 +906,6 @@ a.book:focus-visible { outline-offset: 3px; }
 
 .cert-preview {
     border: 1px solid $line;
-    border-top: 4px solid $gold;
     border-radius: $border-radius;
     padding: 1rem 1.1rem;
     background: $surface;
@@ -1138,6 +1137,382 @@ body:not(.layout-staff) .sticky-note {
 }
 
 // ---------------------------------------------------------------------
+// Sentuhan kertas khusus ("cozy dusty") untuk halaman tersisa:
+// permintaan, kontributor, sertifikat, profil, notifikasi, tersimpan,
+// materi saya, dan formulir unggah. Hanya aktif di halaman non-admin.
+// ---------------------------------------------------------------------
+body:not(.layout-staff) {
+    // Tab penyaring bergaya tepi kertas bergaris putus.
+    .nav-underline {
+        border-bottom: 1px dashed rgba($muted, .35);
+        gap: 1.1rem;
+
+        .nav-link {
+            color: $muted;
+            padding-bottom: .5rem;
+
+            &:hover { color: $navy; }
+            &.active {
+                color: $navy;
+                border-bottom-color: $gold;
+            }
+        }
+    }
+
+    // Kertas bergaris buku catatan (untuk form permintaan & deskripsi).
+    .paper-lined {
+        background-image:
+            repeating-linear-gradient(to bottom, transparent 0 31px, rgba($blue, .075) 31px 32px),
+            $paper-fiber;
+    }
+
+    // Kertas buku tulis dengan garis margin merah pudar di kiri (untuk form unggah).
+    .paper-notebook {
+        background-image:
+            linear-gradient(90deg, transparent 2.35rem, rgba($red, .19) 2.35rem 2.42rem, transparent 2.42rem),
+            repeating-linear-gradient(to bottom, transparent 0 31px, rgba($blue, .075) 31px 32px),
+            $paper-fiber;
+        padding-left: 3.25rem;
+
+        @include media-breakpoint-down(md) {
+            background-image:
+                repeating-linear-gradient(to bottom, transparent 0 31px, rgba($blue, .065) 31px 32px),
+                $paper-fiber;
+            padding-left: 1.1rem;
+        }
+    }
+
+    // Cap tinta berbingkai ganda (untuk status terpenuhi, label kartu, dsb.).
+    .ink-stamp {
+        display: inline-flex;
+        align-items: center;
+        gap: .3rem;
+        padding: .15rem .55rem;
+        font-family: $font-family-serif;
+        font-variation-settings: 'SOFT' 100;
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        color: $green;
+        border: 1.5px solid rgba($green, .65);
+        outline: 1px solid rgba($green, .28);
+        outline-offset: 2px;
+        border-radius: 3px;
+        transform: rotate(-2.5deg);
+
+        &.is-gold {
+            color: $gold-ink;
+            border-color: rgba($gold-ink, .55);
+            outline-color: rgba($gold, .3);
+        }
+    }
+
+    // Pita pembatas buku di sudut kanan atas (untuk halaman Tersimpan).
+    .bookmark-folio {
+        position: relative;
+
+        .folio-ribbon {
+            position: absolute;
+            top: -4px;
+            right: 1.4rem;
+            width: 24px;
+            height: 44px;
+            background:
+                linear-gradient(90deg, rgba(#000, .14), rgba(#fff, .08) 45%, rgba(#000, .12)),
+                nth($cloth-colors, 2);
+            box-shadow: 0 4px 8px -4px rgba($wood-dark, .5);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+            pointer-events: none;
+            z-index: 2;
+
+            &::before {
+                content: '';
+                position: absolute;
+                inset: 0 3px 10px;
+                border-inline: 1px solid rgba($gold-foil, .55);
+            }
+        }
+    }
+
+    // Kartu ringkasan bergaya buku catatan arsip (Materi saya).
+    .stat-strip.paper-ledger {
+        @include paper-sheet;
+        background-color: $surface;
+        gap: 0;
+        overflow: visible;
+
+        .stat {
+            background: transparent;
+            border-right: 1px dashed rgba($muted, .3);
+
+            &:last-child { border-right: 0; }
+            &.is-alert {
+                background: rgba($gold-soft, .55);
+                box-shadow: inset 0 3px 0 $gold;
+            }
+        }
+
+        .stat-value {
+            font-family: $font-family-serif;
+            font-variation-settings: 'SOFT' 100;
+            font-weight: 600;
+            font-size: 1.65rem;
+        }
+
+        @include media-breakpoint-down(md) {
+            .stat:nth-child(2n) { border-right: 0; }
+            .stat:nth-child(-n+2) { border-bottom: 1px dashed rgba($muted, .3); }
+        }
+    }
+
+    // Catatan alasan penolakan materi (Materi saya).
+    .reject-slip {
+        margin: -.35rem 1.1rem .85rem 4.75rem;
+        padding: .5rem .75rem;
+        font-size: .8125rem;
+        color: $red;
+        background: rgba($red, .065);
+        border: 1px dashed rgba($red, .42);
+        border-radius: 4px 6px 5px 5px;
+
+        @include media-breakpoint-down(md) { margin-left: 1.1rem; }
+    }
+
+    // Papan permintaan materi.
+    .request-item {
+        display: flex;
+        gap: 1rem;
+        padding: 1rem 1.1rem;
+        border-bottom: 1px dashed rgba($muted, .3);
+        position: relative;
+        transition: background-color .15s ease;
+
+        &:last-child { border-bottom: 0; }
+        &:hover { background: rgba($gold-soft, .42); }
+    }
+
+    .vote-tally {
+        flex: none;
+        width: 4.1rem;
+        padding: .45rem .3rem;
+        text-align: center;
+        background: $paper;
+        border: 1px dashed rgba($muted, .38);
+        border-radius: 4px 5px 4px 6px;
+        align-self: flex-start;
+
+        .vote-num {
+            font-family: $font-family-serif;
+            font-variation-settings: 'SOFT' 100;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: $navy;
+            line-height: 1.05;
+        }
+
+        .vote-lbl { font-size: .6875rem; color: $muted; }
+
+        &.is-voted {
+            background: $gold-soft;
+            border-style: solid;
+            border-color: rgba($gold, .75);
+
+            .vote-num, .vote-lbl { color: $gold-ink; }
+        }
+    }
+
+    .paper-fulfilled {
+        background-color: mix($surface, $green, 93%);
+        border-color: rgba($green, .4);
+    }
+
+    .vote-card {
+        .vote-big {
+            font-family: $font-family-serif;
+            font-variation-settings: 'SOFT' 100;
+            font-size: 2.75rem;
+            font-weight: 600;
+            line-height: 1;
+            color: $navy;
+        }
+    }
+
+    // Buku besar kontributor (Leaderboard).
+    .ledger-panel {
+        .table {
+            margin: 0;
+
+            thead th {
+                background: rgba($paper, .72);
+                border-bottom: 0;
+                background-image: wavy-line($line);
+                background-repeat: repeat-x;
+                background-position: left bottom;
+                background-size: 24px 6px;
+                padding-top: .75rem;
+                padding-bottom: .75rem;
+                color: $muted;
+                font-size: .75rem;
+                font-weight: 700;
+                letter-spacing: .02em;
+                text-transform: uppercase;
+            }
+
+            tbody tr {
+                border-bottom: 1px dashed rgba($muted, .26);
+                transition: background-color .15s ease;
+
+                &:last-child { border-bottom: 0; }
+                &:hover { background: rgba($gold-soft, .32); }
+                &.is-me {
+                    background: rgba($gold-soft, .65);
+                    box-shadow: inset 3px 0 0 $gold;
+                }
+            }
+
+            td { border-bottom: 0; padding-block: .7rem; }
+        }
+    }
+
+    .rank-medallion {
+        display: inline-grid;
+        place-items: center;
+        width: 1.9rem;
+        height: 1.9rem;
+        border-radius: 50%;
+        font-family: $font-family-serif;
+        font-variation-settings: 'SOFT' 100;
+        font-weight: 700;
+        font-size: .9375rem;
+        color: $muted;
+        font-variant-numeric: tabular-nums;
+
+        &.rank-1 {
+            background: $gold-soft;
+            color: $gold-ink;
+            border: 1.5px solid $gold;
+            box-shadow: 0 2px 5px -2px rgba($wood-dark, .28);
+        }
+
+        &.rank-2 {
+            background: #e7e5df;
+            color: $navy;
+            border: 1.5px solid #a29c91;
+        }
+
+        &.rank-3 {
+            background: #efe1d7;
+            color: #7c4635;
+            border: 1.5px solid #bc8a78;
+        }
+    }
+
+    .note-slip {
+        padding: .75rem 1rem;
+        background: rgba($surface, .78);
+        border: 1px dashed rgba($muted, .35);
+        border-radius: 4px 6px 5px 5px;
+        font-size: .8125rem;
+        color: $muted;
+    }
+
+    // Lembar sertifikat bergaya arsip berbingkai ganda.
+    .cert-preview {
+        border-color: rgba($gold, .65);
+        box-shadow:
+            inset 0 0 0 4px $surface,
+            inset 0 0 0 5px rgba($gold, .45),
+            0 1px 1px rgba($wood-dark, .06),
+            0 14px 26px -18px rgba($wood-dark, .42);
+        padding: 1.25rem 1.35rem;
+
+        .cert-seal {
+            width: 42px;
+            height: 42px;
+            flex: none;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: $gold-soft;
+            color: $gold-ink;
+            border: 1.5px dashed rgba($gold, .9);
+            font-size: 1.15rem;
+        }
+    }
+
+    // Kartu anggota perpustakaan (Profil).
+    .library-card {
+        .library-card-head {
+            display: flex;
+            align-items: center;
+            gap: .9rem;
+            padding: 1rem 1.1rem;
+            background: rgba($paper, .55);
+            border-bottom: 3px double rgba($line, .95);
+        }
+
+        .avatar-lg {
+            width: 48px;
+            height: 48px;
+            font-size: 1rem;
+            background: $navy;
+            color: $cream;
+            border: 2px solid $gold-foil;
+        }
+
+        .meta-list {
+            dt, dd {
+                padding-block: .32rem;
+                border-bottom: 1px dashed rgba($muted, .22);
+            }
+            dt:last-of-type, dd:last-of-type { border-bottom: 0; }
+        }
+    }
+
+    // Daftar notifikasi bergaya tumpukan memo kertas.
+    .notif-list {
+        overflow: hidden;
+
+        .notif-form {
+            border-bottom: 1px dashed rgba($muted, .28);
+            &:last-child { border-bottom: 0; }
+        }
+
+        .notif-item {
+            display: flex;
+            gap: .85rem;
+            width: 100%;
+            text-align: left;
+            border: 0;
+            padding: .95rem 1.1rem;
+            background: transparent;
+            color: $ink;
+            transition: background-color .15s ease;
+
+            &:hover { background: rgba($gold-soft, .42); }
+
+            &.is-unread {
+                background: rgba($gold-soft, .68);
+                box-shadow: inset 3px 0 0 $gold;
+            }
+        }
+
+        .notif-badge {
+            flex: none;
+            align-self: flex-start;
+            padding: .15rem .5rem;
+            font-size: .6875rem;
+            font-weight: 700;
+            color: $gold-ink;
+            background: rgba($gold, .22);
+            border: 1px solid rgba($gold, .55);
+            border-radius: 999px;
+        }
+    }
+}
+
+// ---------------------------------------------------------------------
 // TV tabung di ujung rak: tautan ke kanal video tutorial.
 // ---------------------------------------------------------------------
 $tv-case: #6f5a44;
@@ -1358,4 +1733,335 @@ $tv-case: #6f5a44;
     border: 1px dashed rgba($muted, .5);
     border-radius: 999px;
     vertical-align: middle;
+}
+
+// ---------------------------------------------------------------------
+// Mode malam "lampu meja": palet hangat gelap untuk membaca malam hari.
+// ---------------------------------------------------------------------
+.lamp-toggle {
+    transition: color .2s ease;
+
+    &.is-lit {
+        color: $gold-foil !important;
+        .bi { filter: drop-shadow(0 0 6px rgba($gold-foil, .7)); }
+    }
+}
+
+$dark-bg:       #1a1613;
+$dark-surface:  #241f1a;
+$dark-elevated: #2c2620;
+$dark-line:     #3b332b;
+$dark-ink:      #ebe2d3;
+$dark-muted:    #aba090;
+$dark-heading:  #ece0ca;
+$dark-gold:     #d4ae6a;
+$dark-gold-soft: rgba($dark-gold, .15);
+$dark-nav:      #151a22;
+
+html[data-theme='dark'] {
+    background-color: $dark-bg;
+    color-scheme: dark;
+
+    // Override variabel CSS untuk JS (Chart.js) & Bootstrap.
+    --bi-navy: #{$dark-heading};
+    --bi-navy-deep: #{$dark-nav};
+    --bi-navy-soft: #{$dark-elevated};
+    --bi-gold: #{$dark-gold};
+    --bi-gold-ink: #{$dark-gold};
+    --bi-gold-soft: #{$dark-gold-soft};
+    --bi-line: #{$dark-line};
+    --bi-muted: #{$dark-muted};
+    --bi-paper: #{$dark-bg};
+    --bi-surface: #{$dark-surface};
+    --bi-ink: #{$dark-ink};
+
+    --bs-body-bg: #{$dark-bg};
+    --bs-body-color: #{$dark-ink};
+    --bs-border-color: #{$dark-line};
+    --bs-secondary-color: #{$dark-muted};
+    --bs-emphasis-color: #{$dark-heading};
+    --bs-tertiary-bg: #{$dark-elevated};
+    --bs-link-color: #{$dark-gold};
+    --bs-link-color-rgb: 212, 174, 106;
+    --bs-link-hover-color: #{lighten($dark-gold, 10%)};
+    --bs-link-hover-color-rgb: 229, 198, 140;
+    --bs-heading-color: #{$dark-heading};
+
+    body {
+        background-color: $dark-bg;
+        color: $dark-ink;
+        // Cahaya lampu meja hangat yang memendar pelan dari atas + butiran kertas halus.
+        background-image:
+            radial-gradient(ellipse 85% 42% at 50% 0%, rgba($dark-gold, .1), transparent 72%),
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .74 0 0 0 0 .56 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { color: $dark-heading; }
+
+    .text-primary { color: $dark-gold !important; }
+    .text-secondary { color: $dark-muted !important; }
+    .text-body { color: $dark-ink !important; }
+    .text-gold { color: $dark-gold !important; }
+    .bg-gold-soft { background-color: $dark-gold-soft !important; }
+    .bg-navy-soft { background-color: $dark-elevated !important; }
+    .border-bottom, .border-top { border-color: $dark-line !important; }
+
+    .app-nav, .home-hero, .auth-aside { background: $dark-nav; }
+    .app-nav { border-bottom-color: rgba($dark-gold, .75); }
+    .app-footer { border-top-color: $dark-line; color: $dark-muted; }
+
+    .panel, .shelf-wrap, .pdf-viewer, .cert-preview, .stat-strip.paper-ledger {
+        background-color: $dark-surface;
+        border-color: $dark-line;
+        box-shadow:
+            0 1px 1px rgba(#000, .28),
+            0 14px 28px -16px rgba(#000, .65);
+    }
+
+    .panel > .panel-head { border-bottom-color: $dark-line; }
+    .paper-stack::before {
+        background: #1d1915;
+        border-color: $dark-line;
+        box-shadow: 0 6px 14px -10px rgba(#000, .7);
+    }
+
+    .taped::after {
+        background:
+            repeating-linear-gradient(90deg, rgba(#fff, .06) 0 2px, transparent 2px 5px),
+            rgba(#b9a176, .34);
+    }
+
+    .sticky-note {
+        background-color: #2f2718;
+        border-color: rgba($dark-gold, .32);
+        color: $dark-ink;
+    }
+
+    .paper-lined {
+        background-image:
+            repeating-linear-gradient(to bottom, transparent 0 31px, rgba($dark-gold, .07) 31px 32px),
+            $paper-fiber;
+    }
+
+    .paper-notebook {
+        background-image:
+            linear-gradient(90deg, transparent 2.35rem, rgba(#c96f5b, .24) 2.35rem 2.42rem, transparent 2.42rem),
+            repeating-linear-gradient(to bottom, transparent 0 31px, rgba($dark-gold, .07) 31px 32px),
+            $paper-fiber;
+
+        @include media-breakpoint-down(md) {
+            background-image:
+                repeating-linear-gradient(to bottom, transparent 0 31px, rgba($dark-gold, .06) 31px 32px),
+                $paper-fiber;
+        }
+    }
+
+    .entry {
+        border-bottom-color: rgba($dark-muted, .22);
+        &:hover { background: rgba($dark-gold, .08); }
+    }
+    .entry-icon { background: $dark-elevated; color: $dark-gold; .ext { background: $dark-gold; color: $dark-nav; } }
+    .entry-title { color: $dark-heading; }
+    .entry-course { color: $dark-muted; .code { color: $dark-ink; } }
+    .entry-desc, .entry-meta { color: $dark-muted; }
+    .entry-meta .downloads { color: $dark-ink; }
+
+    .type-tag { background: $dark-elevated; color: $dark-ink; }
+    .year-tag { background: $dark-gold-soft; color: $dark-gold; }
+    .program-tag {
+        color: $dark-heading;
+        border-color: rgba($dark-heading, .35);
+        &.is-shared { color: $dark-muted; border-color: $dark-line; }
+    }
+
+    .program-switch .program-option {
+        background: $dark-surface;
+        border-color: $dark-line;
+        color: $dark-ink;
+        .program-code { color: $dark-gold; }
+        &:hover { border-color: $dark-gold; }
+        &.is-active {
+            background: $dark-gold;
+            border-color: $dark-gold;
+            color: $dark-nav;
+            .program-code { color: $dark-nav; }
+        }
+    }
+
+    .avatar { background: $dark-elevated; color: $dark-gold; }
+    .app-nav .avatar.bg-white { background: $dark-elevated !important; color: $dark-gold; }
+
+    .meta-list { dt { color: $dark-muted; } dd { color: $dark-ink; } }
+    .empty { color: $dark-muted; .bi { color: $dark-gold; } strong { color: $dark-heading; } }
+
+    .form-control, .form-select, .search-hero .form-control {
+        background-color: #1d1915;
+        border-color: #463c32;
+        color: $dark-ink;
+
+        &::placeholder { color: #7e7466; }
+        &:focus {
+            background-color: #1d1915;
+            border-color: $dark-gold;
+            color: $dark-ink;
+        }
+    }
+    .form-check-input {
+        background-color: #1d1915;
+        border-color: #594d40;
+        &:checked { background-color: $dark-gold; border-color: $dark-gold; }
+    }
+    .form-text { color: $dark-muted; }
+
+    .btn-primary {
+        --bs-btn-bg: #3f5270;
+        --bs-btn-border-color: #3f5270;
+        --bs-btn-hover-bg: #4c6285;
+        --bs-btn-hover-border-color: #4c6285;
+        --bs-btn-color: #{$cream};
+        --bs-btn-hover-color: #{$cream};
+    }
+    .btn-outline-primary {
+        --bs-btn-color: #{$dark-gold};
+        --bs-btn-border-color: rgba(#{$dark-gold}, .55);
+        --bs-btn-hover-bg: #{$dark-gold};
+        --bs-btn-hover-border-color: #{$dark-gold};
+        --bs-btn-hover-color: #{$dark-nav};
+    }
+    .btn-quiet {
+        --bs-btn-color: #{$dark-ink};
+        --bs-btn-hover-bg: #{$dark-elevated};
+        --bs-btn-hover-color: #{$dark-heading};
+    }
+
+    .dropdown-menu {
+        background-color: $dark-surface;
+        border-color: $dark-line;
+        .dropdown-item {
+            color: $dark-ink;
+            &:hover, &:focus { background-color: $dark-elevated; color: $dark-heading; }
+        }
+        .dropdown-divider { border-top-color: $dark-line; }
+    }
+
+    .table {
+        --bs-table-color: #{$dark-ink};
+        --bs-table-bg: transparent;
+        --bs-table-border-color: #{$dark-line};
+        --bs-table-hover-color: #{$dark-ink};
+    }
+    .table-dense thead th { background: $dark-elevated; color: $dark-muted; }
+    .table-dense .cell-title { color: $dark-heading; }
+
+    .stat-strip {
+        background: $dark-line;
+        border-color: $dark-line;
+        .stat { background: $dark-surface; }
+        a.stat:hover { background: $dark-elevated; }
+        .stat-value { color: $dark-heading; }
+        .stat-label { color: $dark-muted; }
+        .stat.is-alert .stat-value { color: $dark-gold; }
+    }
+    .stat-strip.paper-ledger {
+        background: $dark-surface;
+        .stat { background: transparent; border-color: rgba($dark-muted, .22); }
+        .stat.is-alert { background: $dark-gold-soft; }
+    }
+
+    .staff-nav {
+        .staff-nav-group { color: $dark-muted; }
+        a {
+            color: $dark-ink;
+            &:hover { background: $dark-elevated; }
+            &.active { background: $dark-surface; color: $dark-gold; border-left-color: $dark-gold; }
+        }
+    }
+
+    .nav-underline {
+        border-bottom-color: rgba($dark-muted, .25);
+        .nav-link {
+            color: $dark-muted;
+            &:hover { color: $dark-heading; }
+            &.active { color: $dark-gold; border-bottom-color: $dark-gold; }
+        }
+    }
+
+    .pagination {
+        --bs-pagination-bg: #{$dark-surface};
+        --bs-pagination-border-color: #{$dark-line};
+        --bs-pagination-color: #{$dark-ink};
+        --bs-pagination-hover-bg: #{$dark-elevated};
+        --bs-pagination-hover-color: #{$dark-gold};
+        --bs-pagination-hover-border-color: #{$dark-line};
+        --bs-pagination-active-bg: #{$dark-gold};
+        --bs-pagination-active-border-color: #{$dark-gold};
+        --bs-pagination-active-color: #{$dark-nav};
+        --bs-pagination-disabled-bg: #{$dark-bg};
+        --bs-pagination-disabled-border-color: #{$dark-line};
+        --bs-pagination-disabled-color: #{$dark-muted};
+    }
+
+    .alert-success { background-color: #1f3229; border-color: #345646; color: #cde6d7; }
+    .alert-danger  { background-color: #36201c; border-color: #66382e; color: #f2ccc4; }
+    .alert-warning { background-color: #352b1a; border-color: #65502c; color: #f0dfb9; }
+    .alert-secondary { background-color: $dark-elevated; border-color: $dark-line; color: $dark-ink; }
+
+    .pdf-viewer .pdf-toolbar { border-bottom-color: $dark-line; color: $dark-muted; }
+    .pdf-viewer .pdf-pages { background: #14110f; }
+
+    .vote-tally {
+        background: $dark-elevated;
+        border-color: rgba($dark-muted, .35);
+        .vote-num { color: $dark-heading; }
+        .vote-lbl { color: $dark-muted; }
+        &.is-voted {
+            background: $dark-gold-soft;
+            border-color: rgba($dark-gold, .65);
+            .vote-num, .vote-lbl { color: $dark-gold; }
+        }
+    }
+    .vote-card .vote-big { color: $dark-gold; }
+    .paper-fulfilled { background-color: #1e2d26; border-color: rgba(#68a384, .45); }
+    .ink-stamp { color: #7ec49f; border-color: rgba(#7ec49f, .65); outline-color: rgba(#7ec49f, .28); &.is-gold { color: $dark-gold; border-color: rgba($dark-gold, .6); outline-color: rgba($dark-gold, .25); } }
+
+    .ledger-panel .table {
+        thead th { background-color: rgba($dark-elevated, .8); color: $dark-muted; }
+        tbody tr {
+            border-bottom-color: rgba($dark-muted, .22);
+            &:hover { background: rgba($dark-gold, .08); }
+            &.is-me { background: $dark-gold-soft; }
+        }
+    }
+    .rank-medallion {
+        color: $dark-muted;
+        &.rank-1 { background: $dark-gold-soft; color: $dark-gold; border-color: $dark-gold; }
+        &.rank-2 { background: rgba(#c8c4bc, .16); color: #dedad2; border-color: #8f8a80; }
+        &.rank-3 { background: rgba(#c98972, .18); color: #e8b5a2; border-color: #a86c57; }
+    }
+    .note-slip { background: rgba($dark-surface, .85); border-color: rgba($dark-muted, .3); color: $dark-muted; }
+
+    .cert-preview {
+        border-color: rgba($dark-gold, .55);
+        box-shadow:
+            inset 0 0 0 4px $dark-surface,
+            inset 0 0 0 5px rgba($dark-gold, .35),
+            0 14px 28px -16px rgba(#000, .7);
+        .cert-seal { background: $dark-gold-soft; color: $dark-gold; border-color: rgba($dark-gold, .7); }
+    }
+
+    .library-card .library-card-head { background: rgba($dark-elevated, .75); border-bottom-color: $dark-line; }
+    .notif-list {
+        .notif-item {
+            color: $dark-ink;
+            &:hover { background: rgba($dark-gold, .09); }
+            &.is-unread { background: $dark-gold-soft; }
+        }
+        .notif-badge { color: $dark-gold; background: rgba($dark-gold, .18); border-color: rgba($dark-gold, .5); }
+    }
+    .reject-slip { color: #f0b9ad; background: rgba(#9c4a37, .2); border-color: rgba(#c96f5b, .5); }
+
+    .tv-tag, .tv-slip { background: $dark-elevated; color: $dark-ink; .bi-tv { color: $dark-gold; } &:hover { background: $dark-gold-soft; color: $dark-heading; } }
+    .progress { background-color: $dark-elevated; }
+    .breadcrumb-item.active { color: $dark-muted; }
+    .btn-close { filter: invert(1) grayscale(100%) brightness(160%); }
 }

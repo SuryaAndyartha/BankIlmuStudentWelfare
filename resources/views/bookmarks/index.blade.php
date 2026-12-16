@@ -7,7 +7,8 @@
         <h1>Tersimpan</h1>
         <p>Materi yang Anda simpan untuk dibuka lagi nanti.</p>
     </div>
-    <div class="panel">
+    <div class="panel paper-stack bookmark-folio">
+        <span class="folio-ribbon" aria-hidden="true"></span>
         @if ($materials->isEmpty())
             <x-empty icon="bookmark" title="Belum ada materi tersimpan.">
                 Tekan tombol Simpan di halaman materi. <a href="{{ route('materials.index') }}">Buka katalog</a>

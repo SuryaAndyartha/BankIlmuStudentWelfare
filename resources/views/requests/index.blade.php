@@ -35,15 +35,21 @@
                 </form>
             </div>
 
-            <div class="panel">
+            <div class="panel paper-stack">
                 @forelse ($requests as $req)
-                    <article class="d-flex gap-3 p-3 border-bottom position-relative">
-                        <div class="text-center flex-none" style="width: 3.5rem">
-                            <div class="fs-4 fw-800 text-primary tabular lh-1">{{ $req->votes_count }}</div>
-                            <div class="small text-secondary">dukungan</div>
+                    @php($hasVoted = in_array($req->id, $voted, true))
+                    <article class="request-item">
+                        <div @class(['vote-tally', 'is-voted' => $hasVoted])>
+                            <div class="vote-num tabular">{{ $req->votes_count }}</div>
+                            <div class="vote-lbl">dukungan</div>
                         </div>
                         <div class="min-w-0 flex-grow-1">
-                            <h2 class="h6 mb-1"><a href="{{ route('requests.show', $req) }}" class="stretched-link">{{ $req->title }}</a></h2>
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-1">
+                                <h2 class="h6 mb-1"><a href="{{ route('requests.show', $req) }}" class="stretched-link">{{ $req->title }}</a></h2>
+                                @if ($hasVoted)
+                                    <span class="small text-gold text-nowrap"><i class="bi bi-hand-thumbs-up-fill"></i> Anda mendukung</span>
+                                @endif
+                            </div>
                             <div class="small text-secondary mb-1">
                                 <strong class="text-body">{{ $req->course->code }}</strong> {{ $req->course->name }}
                                 @if ($req->type) | {{ $req->type->name }}@endif
@@ -54,9 +60,6 @@
                                 <p class="small mb-0 mt-1 text-success"><i class="bi bi-check2-circle"></i> Dipenuhi dengan "{{ $req->fulfilledMaterial->title }}"</p>
                             @endif
                         </div>
-                        @if (in_array($req->id, $voted, true))
-                            <span class="small text-gold text-nowrap align-self-start"><i class="bi bi-hand-thumbs-up-fill"></i> Anda mendukung</span>
-                        @endif
                     </article>
                 @empty
                     <x-empty icon="inbox" title="Tidak ada permintaan {{ mb_strtolower(\App\Models\MaterialRequest::STATUSES[$status]) }}." />
@@ -66,7 +69,7 @@
         </div>
 
         <aside class="col-lg-4">
-            <form method="POST" action="{{ route('requests.store') }}" data-sound="pensil" class="panel" novalidate id="ajukan">
+            <form method="POST" action="{{ route('requests.store') }}" data-soft-form data-sound="pensil" data-soft-region="request-form" class="panel paper-lined taped" novalidate id="ajukan">
                 @csrf
                 <div class="panel-head"><h2>Ajukan permintaan</h2></div>
                 <div class="panel-body">

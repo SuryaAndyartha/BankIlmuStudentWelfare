@@ -17,7 +17,7 @@
                     <li class="nav-item"><a @class(['nav-link', 'active' => request()->routeIs('leaderboard')]) href="{{ route('leaderboard') }}">Kontributor</a></li>
                     <li class="nav-item"><a @class(['nav-link', 'active' => request()->routeIs('dashboard')]) href="{{ route('dashboard') }}">Dasbor</a></li>
                     @can('staff')
-                        <li class="nav-item">
+                        <li class="nav-item" data-soft-region="nav-kelola">
                             <a @class(['nav-link', 'active' => request()->routeIs('moderation.*', 'reports.*', 'admin.*')]) href="{{ route('moderation.queue') }}">
                                 Kelola @if ($navPending + $navReports > 0)<span class="nav-count">{{ $navPending + $navReports }}</span>@endif
                             </a>
@@ -26,12 +26,16 @@
                 </ul>
                 <div class="d-flex align-items-lg-center flex-column flex-lg-row gap-2 gap-lg-3 pb-3 pb-lg-0">
                     <a href="{{ route('materials.create') }}" class="btn btn-gold btn-sm"><i class="bi bi-upload me-1" aria-hidden="true"></i> Unggah materi</a>
-                    {{-- Muncul setelah JavaScript siap (resources/js/modules/sound.js). --}}
+                    {{-- Muncul setelah JavaScript siap (theme.js & sound.js). --}}
+                    <button type="button" class="nav-link text-white-50 px-0 border-0 bg-transparent text-start lamp-toggle" data-theme-toggle hidden aria-pressed="false" aria-label="Mode malam lampu meja">
+                        <i class="bi bi-lamp fs-5" aria-hidden="true"></i>
+                        <span class="d-lg-none ms-1">Lampu meja</span>
+                    </button>
                     <button type="button" class="nav-link text-white-50 px-0 border-0 bg-transparent text-start" data-sound-toggle hidden aria-pressed="true" aria-label="Suara interaksi">
                         <i class="bi bi-volume-up fs-5" aria-hidden="true"></i>
                         <span class="d-lg-none ms-1">Suara</span>
                     </button>
-                    <a href="{{ route('notifications.index') }}" class="nav-link text-white-50 px-0 position-relative" aria-label="Notifikasi{{ $navUnread ? ", {$navUnread} belum dibaca" : '' }}">
+                    <a href="{{ route('notifications.index') }}" class="nav-link text-white-50 px-0 position-relative" data-soft-region="nav-notif" aria-label="Notifikasi{{ $navUnread ? ", {$navUnread} belum dibaca" : '' }}">
                         <i class="bi bi-bell fs-5" aria-hidden="true"></i>
                         <span class="d-lg-none ms-1">Notifikasi</span>
                         @if ($navUnread)<span class="nav-count">{{ $navUnread > 9 ? '9+' : $navUnread }}</span>@endif
@@ -63,7 +67,10 @@
                 </div>
             </div>
         @else
-            <div class="d-flex gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" class="btn btn-sm btn-link text-white-50 px-1 border-0 lamp-toggle" data-theme-toggle hidden aria-pressed="false" aria-label="Mode malam lampu meja">
+                    <i class="bi bi-lamp fs-5" aria-hidden="true"></i>
+                </button>
                 <a href="{{ route('login') }}" class="btn btn-sm btn-outline-light">Masuk</a>
                 <a href="{{ route('register') }}" class="btn btn-sm btn-gold">Daftar</a>
             </div>

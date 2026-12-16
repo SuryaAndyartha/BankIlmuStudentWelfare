@@ -1,3 +1,9 @@
+{{-- Pulihkan mode malam "lampu meja" sebelum render pertama agar tidak berkedip terang. --}}
+<script>
+    try {
+        if (localStorage.getItem('bi-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch (e) { /* abaikan */ }
+</script>
 {{-- Font dimuat lebih awal supaya judul tidak sempat tampil dengan huruf cadangan lalu berganti. --}}
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ Vite::asset('node_modules/@fontsource-variable/fraunces/files/fraunces-latin-soft-normal.woff2') }}">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ Vite::asset('node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') }}">

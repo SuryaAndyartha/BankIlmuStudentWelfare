@@ -6,9 +6,11 @@
     $size   = 'sm' untuk rak kecil (opsional)
 --}}
 @php
-    $max = max(1, (int) collect($shelf)->max());
-    $roman = [1 => 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+    // Skala tinggi logaritmik dengan target minimum 12 materi agar rak "terisi"
+    // seiring waktu dan satu semester yang padat tidak membuat buku lain terlalu pendek.
     $decorative = empty($link);
+    $ceiling = max($decorative ? 10 : 12, (int) collect($shelf)->max());
+    $roman = [1 => 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
     $activeSemester = (int) ($active ?? 0);
     $tvUrl = $decorative ? null : config('bankilmu.youtube_url');
 @endphp
@@ -19,7 +21,8 @@
                 $n = (int) ($shelf[$s] ?? 0);
                 $isActive = $activeSemester === $s;
                 $classes = ['book', 'book-'.$s, 'is-active' => $isActive, 'is-empty' => $n === 0 && ! $decorative];
-                $style = '--fill: '.round($n / $max, 2);
+                $fill = $n > 0 ? round(min(1, log1p($n) / log1p($ceiling)), 2) : 0;
+                $style = '--fill: '.$fill;
             @endphp
             @if ($decorative)
                 <span @class($classes) style="{{ $style }}">

@@ -1,6 +1,7 @@
 import * as bootstrap from 'bootstrap';
 import { initSound } from './modules/sound.js';
 import { initSoftForms } from './modules/soft-form.js';
+import { initTheme } from './modules/theme.js';
 
 window.bootstrap = bootstrap;
 
@@ -15,16 +16,18 @@ document.addEventListener('submit', (event) => {
     }
 });
 
-// Formulir unggah: tampilkan isian berkas atau link sesuai pilihan sumber.
-document.querySelectorAll('[data-source-switch]').forEach((root) => {
-    const sync = () => {
-        const value = root.querySelector('input[name="source"]:checked')?.value ?? 'file';
-        root.querySelectorAll('[data-source-panel]').forEach((panel) => {
-            panel.hidden = panel.dataset.sourcePanel !== value;
-        });
-    };
-    root.addEventListener('change', sync);
-    sync();
+// Formulir unggah: tampilkan isian berkas atau link sesuai pilihan sumber (didelegasikan
+// agar tetap berfungsi setelah soft-form.js mengganti formulir saat validasi gagal).
+const syncSourceSwitch = (root) => {
+    const value = root.querySelector('input[name="source"]:checked')?.value ?? 'file';
+    root.querySelectorAll('[data-source-panel]').forEach((panel) => {
+        panel.hidden = panel.dataset.sourcePanel !== value;
+    });
+};
+document.querySelectorAll('[data-source-switch]').forEach(syncSourceSwitch);
+document.addEventListener('change', (e) => {
+    const root = e.target.closest('[data-source-switch]');
+    if (root) syncSourceSwitch(root);
 });
 
 // Pilihan bintang rating: perbarui label teks saat dipilih (didelegasikan, karena
@@ -36,6 +39,7 @@ document.addEventListener('change', (e) => {
     if (label && e.target.name === 'rating') label.textContent = words[e.target.value] ?? '';
 });
 
+initTheme();
 initSound();
 initSoftForms();
 

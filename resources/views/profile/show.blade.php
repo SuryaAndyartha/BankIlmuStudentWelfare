@@ -14,8 +14,19 @@
         <div class="alert alert-success">Password diganti.</div>
     @endif
 
-    <div class="panel mb-4">
-        <div class="panel-head"><h2>Data akun</h2></div>
+    <div class="panel paper-stack library-card mb-4">
+        <div class="library-card-head">
+            <span class="avatar avatar-lg" aria-hidden="true">{{ $user->initials() }}</span>
+            <div class="min-w-0">
+                <h2 class="h5 mb-0 text-truncate">{{ $user->name }}</h2>
+                <div class="small text-secondary">
+                    {{ $user->role->label }}@if ($user->nrp) &middot; <span class="tabular">{{ $user->nrp }}</span>@endif
+                </div>
+            </div>
+            @if ($user->program_code)
+                <span class="ink-stamp is-gold ms-auto d-none d-sm-inline-flex">{{ $user->program_code }}</span>
+            @endif
+        </div>
         <div class="panel-body">
             <dl class="meta-list mb-4">
                 <dt>Email</dt><dd>{{ $user->email }}</dd>
@@ -29,7 +40,7 @@
                     <dt>Moderator</dt><dd class="fw-normal">{{ $user->moderatedCourses->pluck('name')->join(', ') ?: 'Belum ada mata kuliah' }}</dd>
                 @endif
             </dl>
-            <form method="POST" action="{{ route('user-profile-information.update') }}" class="row g-2 align-items-end" novalidate>
+            <form method="POST" action="{{ route('user-profile-information.update') }}" class="row g-2 align-items-end pt-3 border-top" novalidate>
                 @csrf @method('PUT')
                 <div class="col-sm-8">
                     <label for="name" class="form-label">Nama lengkap</label>
@@ -41,7 +52,7 @@
         </div>
     </div>
 
-    <form method="POST" action="{{ route('profile.privacy') }}" class="panel mb-4" data-soft-form data-sound="bookmark">
+    <form method="POST" action="{{ route('profile.privacy') }}" class="panel taped mb-4" data-soft-form data-sound="bookmark">
         @csrf @method('PUT')
         <div class="panel-head"><h2>Privasi</h2></div>
         <div class="panel-body">
@@ -61,7 +72,7 @@
         </div>
     </form>
 
-    <form method="POST" action="{{ route('user-password.update') }}" class="panel" novalidate>
+    <form method="POST" action="{{ route('user-password.update') }}" class="panel paper-lined" novalidate>
         @csrf @method('PUT')
         <div class="panel-head"><h2>Ganti password</h2></div>
         <div class="panel-body row g-3">

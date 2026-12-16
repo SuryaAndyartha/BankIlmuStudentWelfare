@@ -11,7 +11,7 @@
         <a href="{{ route('materials.create') }}" class="btn btn-gold"><i class="bi bi-upload me-1"></i>Unggah materi</a>
     </div>
 
-    <div class="stat-strip mb-4">
+    <div class="stat-strip paper-ledger mb-4">
         <div class="stat"><div class="stat-value">{{ $counts['approved'] ?? 0 }}</div><div class="stat-label">Tayang di katalog</div></div>
         <div @class(['stat', 'is-alert' => ($counts['pending'] ?? 0) > 0])><div class="stat-value">{{ $counts['pending'] ?? 0 }}</div><div class="stat-label">Menunggu moderasi</div></div>
         <div class="stat"><div class="stat-value">{{ $counts['rejected'] ?? 0 }}</div><div class="stat-label">Ditolak</div></div>
@@ -25,7 +25,7 @@
         @endforeach
     </ul>
 
-    <div class="panel">
+    <div class="panel paper-stack">
         @if ($materials->isEmpty())
             <x-empty icon="folder2-open" title="Belum ada materi di sini.">
                 Punya catatan atau soal tahun lalu? <a href="{{ route('materials.create') }}">Unggah sekarang</a> dan bantu adik tingkat.
@@ -35,9 +35,9 @@
                 @foreach ($materials as $material)
                     <x-entry :material="$material" :show-status="true" />
                     @if ($material->status === 'rejected' && $material->reject_reason)
-                        <li class="px-3 pb-3 small text-danger border-bottom" style="margin-top:-.5rem; padding-left: 4.8rem !important">
-                            Alasan ditolak: {{ $material->reject_reason }}
-                            <a href="{{ route('materials.edit', $material) }}" class="ms-1">Perbaiki</a>
+                        <li class="reject-slip">
+                            <i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i><strong>Alasan ditolak:</strong> {{ $material->reject_reason }}
+                            <a href="{{ route('materials.edit', $material) }}" class="ms-1 fw-semibold">Perbaiki</a>
                         </li>
                     @endif
                 @endforeach

@@ -18,7 +18,7 @@
 
     <div class="row g-4">
         <div class="col-lg-8">
-            <form method="POST" action="{{ $editing ? route('materials.update', $material) : route('materials.store') }}" enctype="multipart/form-data" data-sound="berhasil" class="panel panel-body" novalidate>
+            <form method="POST" action="{{ $editing ? route('materials.update', $material) : route('materials.store') }}" enctype="multipart/form-data" data-soft-form data-sound="berhasil" data-soft-region="upload-form" class="panel panel-body paper-notebook paper-stack" novalidate>
                 @csrf
                 @if ($editing) @method('PUT') @endif
 
@@ -127,7 +127,7 @@
         </div>
 
         <aside class="col-lg-4">
-            <div class="panel panel-body small">
+            <div class="panel panel-body sticky-note small">
                 <h2 class="h6">Sebelum mengunggah</h2>
                 <ul class="ps-3 mb-0 text-secondary">
                     <li class="mb-2">Pastikan isi berkas bisa dibaca. Hasil pindaian yang buram biasanya ditolak.</li>
