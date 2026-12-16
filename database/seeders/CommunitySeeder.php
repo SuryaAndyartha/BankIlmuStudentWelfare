@@ -35,16 +35,16 @@ class CommunitySeeder extends Seeder
 
         // ---- Permintaan materi ------------------------------------------
         $requests = [
-            ['IF234401', 'soal-uts', 'Soal UTS PAA 2025/2026 beserta pembahasan', 'Terutama soal pemrograman dinamis, banyak yang bingung di bagian rekurensi.', 'open'],
-            ['IF234402', 'pembahasan-soal', 'Pembahasan soal subnetting', 'Latihan subnetting VLSM dengan pembahasan langkahnya.', 'open'],
-            ['IF234404', 'catatan-kuliah', 'Catatan lengkap Otomata pertemuan 8–14', 'Bagian mesin Turing dan decidability.', 'open'],
-            ['IF234505', 'soal-uas', 'Soal UAS Keamanan Informasi', null, 'open'],
-            ['IF234303', 'modul-praktikum', 'Modul praktikum SQL lanjut', 'Window function dan stored procedure.', 'open'],
-            ['IF234601', 'pembahasan-soal', 'Pembahasan kuis backpropagation', null, 'open'],
-            ['IF234203', 'pembahasan-soal', 'Pembahasan soal pohon AVL', 'Rotasi ganda masih membingungkan.', 'fulfilled'],
-            ['IF234501', 'modul-praktikum', 'Contoh proyek Laravel untuk PBKK', 'Yang sudah pakai autentikasi dan role.', 'fulfilled'],
-            ['IF234302', 'soal-uts', 'Soal UTS PBO tahun lalu', null, 'fulfilled'],
-            ['UM234203', 'rangkuman', 'Rangkuman Pancasila', 'Untuk persiapan UAS.', 'closed'],
+            ['EF234405', 'soal-uts', 'Soal UTS PAA 2025/2026 beserta pembahasan', 'Terutama soal pemrograman dinamis, banyak yang bingung di bagian rekurensi.', 'open'],
+            ['EF234303', 'pembahasan-soal', 'Pembahasan soal subnetting', 'Latihan subnetting VLSM dengan pembahasan langkahnya.', 'open'],
+            ['EF234403', 'catatan-kuliah', 'Catatan lengkap Otomata pertemuan 8–14', 'Bagian mesin Turing dan decidability.', 'open'],
+            ['EF234502', 'soal-uas', 'Soal UAS Keamanan Informasi', null, 'open'],
+            ['EF234104', 'modul-praktikum', 'Modul praktikum SQL lanjut', 'Window function dan stored procedure.', 'open'],
+            ['EF234406', 'pembahasan-soal', 'Pembahasan kuis backpropagation', null, 'open'],
+            ['EF234201', 'pembahasan-soal', 'Pembahasan soal pohon AVL', 'Rotasi ganda masih membingungkan.', 'fulfilled'],
+            ['EF234501', 'modul-praktikum', 'Contoh proyek Laravel untuk PBKK', 'Yang sudah pakai autentikasi dan role.', 'fulfilled'],
+            ['EF234302', 'soal-uts', 'Soal UTS PBO tahun lalu', null, 'fulfilled'],
+            ['UG234911', 'rangkuman', 'Rangkuman Pancasila', 'Untuk persiapan UAS.', 'closed'],
         ];
 
         foreach ($requests as $i => [$code, $typeSlug, $title, $desc, $status]) {
