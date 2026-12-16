@@ -99,7 +99,7 @@ export function initSoftForms() {
             else if (!instant && form.dataset.sound) play(form.dataset.sound);
         } catch {
             if (!response) HTMLFormElement.prototype.submit.call(form);
-            else window.location.assign(response.url || location.href);
+            else window.location.assign(location.href);
         } finally {
             form.removeAttribute('aria-busy');
             submitter?.removeAttribute('disabled');
