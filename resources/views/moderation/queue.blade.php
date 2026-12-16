@@ -23,6 +23,7 @@
     </form>
 </div>
 
+<div data-soft-region="moderation-queue">
 <ul class="nav nav-underline small mb-3">
     @foreach ($tabs as $key => $label)
         <li class="nav-item">
@@ -79,4 +80,5 @@
     @endif
 </div>
 <div class="mt-3">{{ $materials->links() }}</div>
+</div>
 @endsection

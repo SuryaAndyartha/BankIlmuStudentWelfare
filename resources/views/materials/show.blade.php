@@ -17,7 +17,7 @@
     </nav>
 
     <header class="page-head pt-3">
-        <div class="d-flex flex-wrap gap-2 mb-2">
+        <div class="d-flex flex-wrap gap-2 mb-2" data-soft-region="material-head-status">
             <span class="type-tag"><i class="bi bi-{{ $material->type->icon }}" aria-hidden="true"></i>{{ $material->type->name }}</span>
             <span class="year-tag">{{ $material->academic_year }}</span>
             @unless ($material->isApproved())<x-status :material="$material" />@endunless
@@ -35,6 +35,7 @@
         </a>
     @endif
 
+    <div data-soft-region="material-status">
     @if ($material->status === 'rejected' && $material->reject_reason)
         <div class="alert alert-danger d-flex gap-2"><i class="bi bi-x-circle"></i>
             <div><strong>Ditolak moderator.</strong> {{ $material->reject_reason }}
@@ -48,6 +49,7 @@
         <div class="alert alert-secondary d-flex gap-2"><i class="bi bi-eye-slash"></i>
             <div>Materi ini disembunyikan sementara dari katalog.</div></div>
     @endif
+    </div>
 
     <div class="row g-4">
         <div class="col-lg-8">

@@ -1,4 +1,4 @@
-<nav class="staff-nav" aria-label="Menu pengelola">
+<nav class="staff-nav" aria-label="Menu pengelola" data-soft-region="staff-nav">
     <div class="staff-nav-group">Moderasi</div>
     <a href="{{ route('moderation.queue') }}" @class(['active' => request()->routeIs('moderation.queue')])>
         <i class="bi bi-inboxes" aria-hidden="true"></i> Antrean materi

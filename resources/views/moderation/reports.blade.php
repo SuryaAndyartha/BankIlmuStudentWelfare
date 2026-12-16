@@ -8,6 +8,7 @@
     <p class="text-secondary small mb-0">Laporan dari mahasiswa tentang materi yang bermasalah. Sembunyikan materi bila laporannya benar, lalu minta pengunggah memperbaikinya.</p>
 </div>
 
+<div data-soft-region="moderation-reports">
 <ul class="nav nav-underline small mb-3">
     <li class="nav-item"><a @class(['nav-link', 'active' => $tab === 'terbuka']) href="{{ route('moderation.reports') }}">Terbuka ({{ $openCount }})</a></li>
     <li class="nav-item"><a @class(['nav-link', 'active' => $tab === 'selesai']) href="{{ route('moderation.reports', ['tab' => 'selesai']) }}">Sudah ditangani</a></li>
@@ -32,7 +33,7 @@
 
             @if ($report->status === 'open')
                 @can('handle', $report)
-                    <form method="POST" action="{{ route('moderation.reports.handle', $report) }}" data-sound="kertas" class="row g-2 align-items-start" novalidate>
+                    <form method="POST" action="{{ route('moderation.reports.handle', $report) }}" data-soft-form data-sound="kertas" class="row g-2 align-items-start" novalidate>
                         @csrf
                         <div class="col-md-3">
                             <label class="visually-hidden" for="act{{ $report->id }}">Tindakan</label>
@@ -61,4 +62,5 @@
     @endforelse
 </div>
 <div class="mt-3">{{ $reports->links() }}</div>
+</div>
 @endsection
