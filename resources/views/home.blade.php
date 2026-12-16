@@ -6,7 +6,7 @@
     <div class="container-xl">
         <div class="row g-4 align-items-end">
             <div class="col-lg-7">
-                <h1 class="mb-3">Belajar dari catatan kakak tingkat.</h1>
+                <h1 class="mb-3">Bahkan di zaman AI, pembedanya tetap kamu.</h1>
                 <p class="lead mb-4">Bank Ilmu mengumpulkan catatan kuliah, soal ujian, modul praktikum, dan rangkuman dari mahasiswa {{ \App\Support\Programs::sentence() }} ITS. Setiap materi ditinjau pengurus {{ config('bankilmu.organization') }} sebelum tayang.</p>
                 <div class="d-flex flex-wrap gap-2">
                     <a href="{{ route('register') }}" class="btn btn-gold btn-lg px-4">Daftar dengan email ITS</a>
